@@ -12,6 +12,7 @@ Editable Blender hair guides, modular wardrobes and unified Three.js contact. MI
 | [长发与服装表面接触](long-hair-contact/README.md) | 弹簧更新后，沿当前衣面修正发束，支持衣外层标记和三角相交检测 |
 | 短发接触（实验） | 同一套接触计算，选 short 保护发根，限制发尾位移。仅通过合成样件 |
 | [服装与服装避让](garment-contact/README.md) | 局部单向接触。支持独立衣物和同一蒙皮网格的面分区 |
+| [裙摆碰撞与权重诊断](skirt-diagnostics/README.md) | 只读检查腿骨影响、球体和胶囊间隙、分区位移与静止轮廓 |
 
 ## 快速验证
 
