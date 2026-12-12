@@ -2,6 +2,10 @@
 
 Use the Blender and Three.js modules independently. No avatars, third-party viewers, textures, or model exporters are included. The tests generate their own geometry.
 
+## Hand poses and motion review
+
+See [hand targets](../motion/README.md), [support and pose continuity](../motion/support.md) and the [review skill](../skills/character-motion-review/SKILL.md). Run `node --test tests/hand.test.mjs tests/support.test.mjs` without a renderer.
+
 ## Blender
 
 With Blender 5.2.4, make a single-user copy of a mesh and select it in Object Mode. Add the absolute path of the sungroom folder to Python's sys.path.
