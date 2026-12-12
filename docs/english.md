@@ -36,3 +36,7 @@ The short profile limits movement near the scalp and has only been tested on syn
 ## Garment layers
 
 [Garment contact](../garment-contact/README.md) supports independent garments or two selections on a fused skinned mesh. Update layers after animation and before refreshing hair colliders. It is a local one-way constraint, with explicit input regions, pinned seams and bounded travel. Validate the lining and exterior separately.
+
+## Unified contact and wardrobe
+
+[Use a single contact stack](../contact/README.md) for garment layers, long locks and short tips. [Build a modular wardrobe](../wardrobe/README.md) with a dedicated original and pre-fitted skinned pieces. The Blender helper exports plain geometry, weights and coverage indices. The host supplies the model, fit profile, materials and rendering.
