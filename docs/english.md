@@ -32,3 +32,7 @@ contact.dispose()
 ```
 
 The short profile limits movement near the scalp and has only been tested on synthetic geometry. For long locks that must remain outside a garment, see the [front-contact integration](../long-hair-contact/README.md). Regenerate runs after any index change. Check motion reversals, raised arms and walking at normal speed. A zero intersection count cannot rule out buried surfaces or tunneling. Contributions with small reproducible examples are welcome.
+
+## Garment layers
+
+[Garment contact](../garment-contact/README.md) supports independent garments or two selections on a fused skinned mesh. Update layers after animation and before refreshing hair colliders. It is a local one-way constraint, with explicit input regions, pinned seams and bounded travel. Validate the lining and exterior separately.
