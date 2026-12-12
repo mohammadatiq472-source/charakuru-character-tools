@@ -1,0 +1,34 @@
+# Charakuru Character Tools
+
+Use the Blender and Three.js modules independently. No avatars, third-party viewers, textures, or model exporters are included. The tests generate their own geometry.
+
+## Blender
+
+With Blender 5.2.4, make a single-user copy of a mesh and select it in Object Mode. Add the absolute path of the sungroom folder to Python's sys.path.
+
+```python
+import bpy
+from sungroom_core import build_sungroom
+result = build_sungroom(bpy.context.active_object, vertex_group_names=("left", "right"))
+print(result.guide_object.name)
+```
+
+Use one group per lock. Exclude accessories. Edit existing guide points without changing their order or count. Split strongly curved locks into sections. Disable the modifier to compare. Test the full export path with one unmistakable change before refining the rest.
+
+## Three.js
+
+Run npm ci --ignore-scripts and npm test with Node 22. Pass two disjoint arrays of live meshes. Omit outlines and accessories. Use metres, Y up and an identity scene root. Update the skeleton, springs and world matrices first.
+
+```js
+import {bindContact} from './long-hair-contact/index.mjs'
+const contact = bindContact({hair, garments, profile:'long'})
+// Each frame before rendering
+contact.step(1/60)
+// Compare the same pose without advancing time
+contact.setEnabled(false)
+contact.setEnabled(true)
+// On unload
+contact.dispose()
+```
+
+The short profile limits movement near the scalp and has only been tested on synthetic geometry. For long locks that must remain outside a garment, see the [front-contact integration](../long-hair-contact/README.md). Regenerate runs after any index change. Check motion reversals, raised arms and walking at normal speed. A zero intersection count cannot rule out buried surfaces or tunneling. Contributions with small reproducible examples are welcome.

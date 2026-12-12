@@ -1,0 +1,15 @@
+node_modules/
+__pycache__/
+*.pyc
+*.blend*
+*.vrm
+*.glb
+*.gltf
+*.fbx
+.env*
+*.log
+*.mp4
+*.png
+*.jpg
+*.zip
+.DS_Store
