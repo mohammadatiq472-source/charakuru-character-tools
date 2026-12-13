@@ -400,6 +400,14 @@ export function createHairContact(meshes, surface, options = {}) {
       const queriesBefore = queries, contactingBefore = contacting, clippedBefore = clipped;
       const { count, movable, target, corr } = state;
       bakeBase(state.mesh, state.baseWorld);
+      // A complete, caller-provided world-space constraint needs no generic
+      // nearest-surface queries, smoothing passes or temporal relaxation.
+      if (opts.directConstraint) {
+        corr.fill(0);
+        opts.directConstraint(state, corr, delta);
+        writeProxy(state, corr);
+        continue;
+      }
       target.fill(0);
       state.contactMag.fill(0);
 
