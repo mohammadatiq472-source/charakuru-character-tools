@@ -62,6 +62,24 @@ function unload() {
 3. 写入 glTF 节点 extras.charakuruOverGarmentTriangleRuns。按每个最终图元独立计算。多图元共享父节点时请拆节点或将各自标记写入各 Mesh 的 userData，避免误用同一组编号。若导入器重排三角，必须重建对应关系。
 4. 检查 front.authorNames() 和 front.exposure。缺少标记时系统会估计可见性。显式标记仍受肩胸范围约束。
 
+同一发片需要拆成多个互不重叠的衣外区域时，可在导出节点上同时写入
+`charakuruContactRegions`。它的值是区域名到最终三角 run 的映射，顶层
+`charakuruOverGarmentTriangleRuns` 仍保留为所有区域的并集。运行期可用
+`contactRegions(mesh)` 读取并校验这两层数据，得到每个区域的三角和顶点集合。
+区域边界共享顶点会在 `shared` 中报告，接触适配器应明确决定是否允许这种边界。
+
+```js
+import {contactRegions} from './long-hair-contact/index.mjs'
+
+const {groups, triangles, shared} = contactRegions(hairMesh)
+for (const [name, region] of groups) {
+  console.log(name, region.triangles.length / 3, region.vertices.length)
+}
+```
+
+区域映射只能在最终图元的三角顺序确定后生成。换拓扑、重排图元或换发束
+后需要重新计算并回读验证，不能把一个角色的面号配置套到另一个角色。
+
 ## 诊断
 
 audit.mjs 在模拟同一时刻比较原始与修正后的三角相交，检查边缘、过量推离和边长变化。相交为零仍可能存在整片埋入和帧间穿越。没有连续碰撞保证。审核耗时和渲染帧率分开报告。测试见 tests/。其余文件是可选的投影、缓存、分层和蒙皮实现。本仓库未包含特定角色的后发修正器。

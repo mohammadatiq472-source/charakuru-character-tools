@@ -3,6 +3,7 @@ import {createHairContact} from './hair.mjs'
 export {createSurface, createHairContact}
 export {createContactAudit} from './audit.mjs'
 export {createFrontContact} from './front-contact.mjs'
+export {contactRegions} from './regions.mjs'
 
 // Both profiles operate on explicit meshes, with Y up and units in metres.
 // A short bob should move at the tips without lifting the scalp or the fringe.

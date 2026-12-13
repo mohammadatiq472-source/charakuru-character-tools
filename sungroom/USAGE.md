@@ -31,3 +31,5 @@ blender.exe -b -t 2 --factory-startup --disable-autoexec --python-exit-code 1 --
 ```
 
 合成样件仅在 Blender 临时目录保存，重开验证后自动清理。三种输入均检查原形、拓扑、单点插值及发饰隔离。实测目标束、邻束、发饰最大局部位移依次为 0.25、0、0。成功标记为 `SUNGROOM_SMOKE_PASS`。
+
+同一网格需要多个接触区时，请参考[区域标记与网页回读](REGIONS.md)。
