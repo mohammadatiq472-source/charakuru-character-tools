@@ -83,3 +83,11 @@ for (const [name, region] of groups) {
 ## 诊断
 
 audit.mjs 在模拟同一时刻比较原始与修正后的三角相交，检查边缘、过量推离和边长变化。相交为零仍可能存在整片埋入和帧间穿越。没有连续碰撞保证。审核耗时和渲染帧率分开报告。测试见 tests/。其余文件是可选的投影、缓存、分层和蒙皮实现。本仓库未包含特定角色的后发修正器。
+
+## 投影衣面快速路径
+
+当宿主已经把头发分区和衣面投影到同一个局部 XY 平面，可用 createProjectedClearance 建立可复用空间哈希。每帧只更新衣面坐标和索引，查询阶段执行精确三角裁剪。它适合由宿主提供区域运动约束，基础 createHairContact 仍保留原有表面流程。
+
+示例调用为 import {createProjectedClearance} from './projected-clearance.mjs'，创建后调用 update，再用 clearance(query, a, b, c) 获取正向抬升量。
+
+createHairContact 可选 directConstraint(state, corr, dt)。宿主需要为每个受控发区提供完整校正，并负责写入三角代理。普通角色不传此选项，行为保持不变。
