@@ -1,5 +1,7 @@
 # 手部姿势与动作检查 · Hand poses and motion checks
 
+[共享动作与待机](performance.md) · [接入提示词](INTEGRATION.md)
+
 [支撑脚与切换检查](support.md) · [动作验收流程](../skills/character-motion-review/SKILL.md)
 
 手部模块生成局部旋转目标，调用者负责时间、手腕、手臂和骨架适配。先用一个食指检查屈曲方向，再接入整只手。标准化 T 姿下，角色左手指尖朝 +X，掌心朝 −Y，拇指斜向 +Z。右手关于 X 镜像。输出为角度，旋转顺序 YXZ。

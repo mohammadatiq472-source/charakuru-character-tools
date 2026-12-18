@@ -1,5 +1,7 @@
 # Charakuru Character Tools
 
+[Motion retargeting and emotional idle](../motion/performance.md#english)
+
 Use the Blender and Three.js modules independently. The optional [Body12 headless rig](../body12/README.md) comes with [integration instructions](../body12/INTEGRATION.md). It includes no head, textures, or animation clips. The tests generate their own geometry.
 
 ## Garment fitting
