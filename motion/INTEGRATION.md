@@ -7,3 +7,5 @@
 > 分开验收源动作、重定向、角色修正和衣发接触。使用同机位全身、斜侧和近景的原速片。检查手掌与脸的距离、头发穿插、支撑脚滑动和切换跳变。保存本角色的骨表、参数、素材使用范围、复跑命令、已知缺陷和回退路径。共性问题用可分发的最小样例反馈给共享窗口。
 
 Read the character handoff and motion/performance.md. Integrate on a copy. Provide a character-specific bone map, authorized clips, full-speed review and rollback steps.
+
+Read motion/INTERRUPT.md before implementing mid-action switching.

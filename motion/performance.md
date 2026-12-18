@@ -41,6 +41,10 @@ function update(time, idleRotations, setClipTime) {
 }
 ```
 
+## 中途打断
+
+Use motion/interrupt.mjs to blend a captured local pose to the first pose of the next action for up to 0.68 seconds.
+
 ## 接口与限制
 
 - retarget.mjs 将每个源骨当前世界旋转乘以源静止世界旋转的逆，再乘目标静止世界旋转。按目标层级转回局部。只处理共同键的旋转。reset 只恢复这些目标骨骼。未映射节点由宿主管理。根位移、比例补偿、接触 IK、扭转分摊和 T/A 姿势差异要单独校准。使用普通自动更新的节点，手动矩阵和镜像骨架不属于测试范围。

@@ -1,6 +1,6 @@
 # Charakuru Character Tools
 
-[动作重定向、意图调度与情绪待机](motion/performance.md) · [角色接入提示词](motion/INTEGRATION.md)
+[动作重定向、意图调度、情绪待机与中途打断](motion/performance.md) · [角色接入提示词](motion/INTEGRATION.md)
 
 [Body12 无头素体](body12/README.md) · [下载 GLB](body12/Body12.glb) · [接入提示词](body12/INTEGRATION.md)
 
