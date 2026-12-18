@@ -1,0 +1,18 @@
+{
+  "body": "Body12",
+  "garment": "Garment",
+  "protect": ["Keep"],
+  "zones": [
+    {
+      "group": "Waist",
+      "source": "Trunk",
+      "bones": ["hips", "spine", "chest"],
+      "mode": "fit",
+      "gap_mm": 10,
+      "max_move_mm": 5,
+      "max_distance_mm": 60,
+      "smooth": 1,
+      "smooth_offset": 6
+    }
+  ]
+}

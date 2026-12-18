@@ -2,6 +2,10 @@
 
 Use the Blender and Three.js modules independently. The optional [Body12 headless rig](../body12/README.md) comes with [integration instructions](../body12/INTEGRATION.md). It includes no head, textures, or animation clips. The tests generate their own geometry.
 
+## Garment fitting
+
+Use [Garment Fit](../garment-fit/README.md#english) for regional weight transfer and bounded offsets in Blender. See the [character integration brief](../garment-fit/INTEGRATION.md#english-brief).
+
 ## Hand poses and motion review
 
 See [hand targets](../motion/README.md), [support and pose continuity](../motion/support.md) and the [review skill](../skills/character-motion-review/SKILL.md). Run `node --test tests/hand.test.mjs tests/support.test.mjs` without a renderer.

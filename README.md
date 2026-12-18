@@ -8,6 +8,7 @@ Editable Blender hair guides, modular wardrobes and unified Three.js contact. MI
 
 | 模块 | 从这里开始 |
 | --- | --- |
+| [服装版型与权重适配](garment-fit/README.md) | Blender 分区检查、权重转移与副本生成 · [角色接入提示词](garment-fit/INTEGRATION.md) · [AI 技能](skills/garment-fitting/SKILL.md) |
 | [素体与模块化换装](wardrobe/README.md) | Blender 导出，固定素体、共享骨架、按槽位换装、可逆遮罩和原装恢复 |
 | [统一接触](contact/README.md) | 先算衣物避让，再更新长短发接触。独立开关可跨换装保留 |
 | [SunGroom](sungroom/USAGE.md) | 在 Blender 中把已有发片绑定到可编辑导向，保留原网格和发饰 |
