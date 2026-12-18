@@ -1,8 +1,10 @@
 # Charakuru Character Tools
 
+[Body12 无头素体](body12/README.md) · [下载 GLB](body12/Body12.glb) · [接入提示词](body12/INTEGRATION.md)
+
 Editable Blender hair guides, modular wardrobes and unified Three.js contact. MIT · [English guide](docs/english.md)
 
-保留角色专属原装，给同一素体切换预先适配的衣片。换装后统一更新衣面和头发接触。示例用程序生成的网格，可离线运行，不含角色资产。
+保留角色专属原装，给同一素体切换预先适配的衣片。换装后统一更新衣面和头发接触。工具示例继续使用程序生成的网格，可离线运行。另提供可独立使用的无头素体。
 
 | 模块 | 从这里开始 |
 | --- | --- |

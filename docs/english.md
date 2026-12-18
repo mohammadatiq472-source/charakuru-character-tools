@@ -1,6 +1,6 @@
 # Charakuru Character Tools
 
-Use the Blender and Three.js modules independently. No avatars, third-party viewers, textures, or model exporters are included. The tests generate their own geometry.
+Use the Blender and Three.js modules independently. The optional [Body12 headless rig](../body12/README.md) comes with [integration instructions](../body12/INTEGRATION.md). It includes no head, textures, or animation clips. The tests generate their own geometry.
 
 ## Hand poses and motion review
 
