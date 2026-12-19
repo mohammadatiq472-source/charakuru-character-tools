@@ -72,6 +72,42 @@ export function buildSkirtProxyBinding(skirtMesh, options = {}) {
   let skirtMinY = Infinity;
   let skirtMaxY = -Infinity;
 
+  // Detect whether the skirt has both skirt-named bones and rigid (hips/spine/pelvis) bones
+  const useSkinPin = options.useSkinPin !== false;
+  const si = skirtMesh.geometry.attributes.skinIndex;
+  const sw = skirtMesh.geometry.attributes.skinWeight;
+  const bones = skirtMesh.skeleton?.bones;
+  const vertSkinPinW = new Float32Array(vCount);
+  let hasSkinPin = false;
+  if (useSkinPin && skirtMesh.isSkinnedMesh && si && sw && bones?.length) {
+    let hasSkirtBone = false;
+    let hasRigidBone = false;
+    const isSkirtBone = new Uint8Array(bones.length);
+    for (let bi = 0; bi < bones.length; bi++) {
+      if (/skirt|裙/i.test(bones[bi]?.name || '')) {
+        isSkirtBone[bi] = 1;
+        hasSkirtBone = true;
+      } else {
+        hasRigidBone = true;
+      }
+    }
+    if (hasSkirtBone && hasRigidBone) {
+      hasSkinPin = true;
+      for (let i = 0; i < vCount; i++) {
+        let rigidW = 0;
+        for (let k = 0; k < 4; k++) {
+          const w = sw.getComponent(i, k);
+          if (w <= 0) continue;
+          const bIdx = si.getComponent(i, k);
+          if (bIdx >= 0 && bIdx < isSkirtBone.length && !isSkirtBone[bIdx]) rigidW += w;
+        }
+        rigidW = Math.max(0, Math.min(1, rigidW));
+        vertSkinPinW[i] = smoothstep((rigidW - 0.35) / 0.50);
+      }
+    }
+  }
+
+  const wMaxSkinPinW = [];
   for (let i = 0; i < vCount; i++) {
     p.fromBufferAttribute(pos, i).applyMatrix4(skirtMesh.matrixWorld);
     worldRest[i * 3] = p.x;
@@ -85,6 +121,9 @@ export function buildSkirtProxyBinding(skirtMesh, options = {}) {
       wid = wPos.length;
       wMap.set(key, wid);
       wPos.push([p.x, p.y, p.z]);
+      wMaxSkinPinW.push(vertSkinPinW[i]);
+    } else if (vertSkinPinW[i] > wMaxSkinPinW[wid]) {
+      wMaxSkinPinW[wid] = vertSkinPinW[i];
     }
     vToW[i] = wid;
   }
@@ -133,23 +172,127 @@ export function buildSkirtProxyBinding(skirtMesh, options = {}) {
   }
   comps.sort((a, b) => b.length - a.length);
   const mainComp = comps[0];
-  const oldToProxy = new Int32Array(wPos.length).fill(-1);
-  const proxyVertices = [];
-  const proxyPinWeights = new Float32Array(mainComp.length);
+  const oldToRawProxy = new Int32Array(wPos.length).fill(-1);
+  const rawVerts = [];
+  const rawPinWeights = new Float32Array(mainComp.length);
   for (let pi = 0; pi < mainComp.length; pi++) {
     const wi = mainComp[pi];
-    oldToProxy[wi] = pi;
+    oldToRawProxy[wi] = pi;
     const xyz = wPos[wi];
-    proxyVertices.push(xyz);
-    proxyPinWeights[pi] = 1 - smoothstep((pinY - xyz[1]) / fadeSpan);
+    rawVerts.push(xyz);
+    const yPinW = 1 - smoothstep((pinY - xyz[1]) / fadeSpan);
+    const skinPinW = hasSkinPin ? wMaxSkinPinW[wi] : 0;
+    rawPinWeights[pi] = Math.max(yPinW, skinPinW);
   }
 
-  const proxyTriangles = [];
+  const rawTriangles = [];
   for (const [a, b, c] of wTris) {
-    const pa = oldToProxy[a];
-    const pb = oldToProxy[b];
-    const pc = oldToProxy[c];
-    if (pa >= 0 && pb >= 0 && pc >= 0) proxyTriangles.push([pa, pb, pc]);
+    const pa = oldToRawProxy[a];
+    const pb = oldToRawProxy[b];
+    const pc = oldToRawProxy[c];
+    if (pa >= 0 && pb >= 0 && pc >= 0) rawTriangles.push([pa, pb, pc]);
+  }
+
+  // Topology-preserving spatial clustering (opt-in via proxyCellSize > 0).
+  // Default is 0 (full welded shell) because coarse clustering increases p99 edge
+  // stretch on pleated/multi-layer skirts while WASM cleanup already meets <10 ms/frame.
+  const proxyCellSize = options.proxyCellSize ?? 0;
+  let proxyVertices = rawVerts;
+  let proxyTriangles = rawTriangles;
+  let proxyPinWeights = rawPinWeights;
+  const oldToProxy = new Int32Array(wPos.length).fill(-1);
+  let clusterAdj = null;
+
+  if (proxyCellSize > 0 && mainComp.length > 600) {
+    const invCell = 1 / proxyCellSize;
+    const cellKey = new Array(mainComp.length);
+    const cellBuckets = new Map();
+    for (let pi = 0; pi < mainComp.length; pi++) {
+      const [x, y, z] = rawVerts[pi];
+      const k = `${Math.round(x * invCell)},${Math.round(y * invCell)},${Math.round(z * invCell)}`;
+      cellKey[pi] = k;
+      let b = cellBuckets.get(k);
+      if (!b) { b = []; cellBuckets.set(k, b); }
+      b.push(pi);
+    }
+
+    const rawToCluster = new Int32Array(mainComp.length).fill(-1);
+    const cVerts = [];
+    const cPins = [];
+    for (const [, members] of cellBuckets) {
+      if (members.length === 1) {
+        const pi = members[0];
+        const cid = cVerts.length;
+        rawToCluster[pi] = cid;
+        cVerts.push(rawVerts[pi]);
+        cPins.push(rawPinWeights[pi]);
+        continue;
+      }
+      const inCell = new Set(members);
+      const localSeen = new Set();
+      for (const start of members) {
+        if (localSeen.has(start)) continue;
+        const q = [start];
+        const grp = [];
+        localSeen.add(start);
+        while (q.length) {
+          const u = q.pop();
+          grp.push(u);
+          const wiU = mainComp[u];
+          for (const wiNb of adj[wiU]) {
+            const nb = oldToRawProxy[wiNb];
+            if (nb >= 0 && inCell.has(nb) && !localSeen.has(nb)) {
+              localSeen.add(nb);
+              q.push(nb);
+            }
+          }
+        }
+        const cid = cVerts.length;
+        let sx = 0, sy = 0, sz = 0, pinSum = 0, anyPinned = false;
+        for (const u of grp) {
+          rawToCluster[u] = cid;
+          const xyz = rawVerts[u];
+          sx += xyz[0]; sy += xyz[1]; sz += xyz[2];
+          const pw = rawPinWeights[u];
+          if (pw >= 0.999) anyPinned = true;
+          pinSum += pw;
+        }
+        const invN = 1 / grp.length;
+        cVerts.push([sx * invN, sy * invN, sz * invN]);
+        cPins.push(anyPinned ? 1 : pinSum * invN);
+      }
+    }
+
+    const cTris = [];
+    const cTriSeen = new Set();
+    clusterAdj = Array.from({length: cVerts.length}, () => new Set());
+    for (const [pa, pb, pc] of rawTriangles) {
+      const ca = rawToCluster[pa];
+      const cb = rawToCluster[pb];
+      const cc = rawToCluster[pc];
+      if (ca === cb || cb === cc || cc === ca) continue;
+      const tk = ca < cb
+        ? (cb < cc ? `${ca},${cb},${cc}` : (ca < cc ? `${ca},${cc},${cb}` : `${cc},${ca},${cb}`))
+        : (ca < cc ? `${cb},${ca},${cc}` : (cb < cc ? `${cb},${cc},${ca}` : `${cc},${cb},${ca}`));
+      if (!cTriSeen.has(tk)) {
+        cTriSeen.add(tk);
+        cTris.push([ca, cb, cc]);
+        clusterAdj[ca].add(cb); clusterAdj[cb].add(ca);
+        clusterAdj[cb].add(cc); clusterAdj[cc].add(cb);
+        clusterAdj[cc].add(ca); clusterAdj[ca].add(cc);
+      }
+    }
+
+    for (let pi = 0; pi < mainComp.length; pi++) {
+      oldToProxy[mainComp[pi]] = rawToCluster[pi];
+    }
+    proxyVertices = cVerts;
+    proxyTriangles = cTris;
+    proxyPinWeights = Float32Array.from(cPins);
+  } else {
+    for (let pi = 0; pi < mainComp.length; pi++) {
+      oldToProxy[mainComp[pi]] = pi;
+    }
   }
 
   const influences = new Array(vCount);
@@ -161,12 +304,30 @@ export function buildSkirtProxyBinding(skirtMesh, options = {}) {
     const x = worldRest[v * 3];
     const y = worldRest[v * 3 + 1];
     const z = worldRest[v * 3 + 2];
-    gain[v] = smoothstep((pinY - y) / fadeSpan);
+    const yGain = smoothstep((pinY - y) / fadeSpan);
+    const skinPinW = hasSkinPin ? vertSkinPinW[v] : 0;
+    gain[v] = Math.min(yGain, 1 - skinPinW);
 
     const pi = oldToProxy[vToW[v]];
     if (pi >= 0) {
-      influences[v] = [pi, pi, pi, pi];
-      weights[v] = [1, 0, 0, 0];
+      if (clusterAdj && clusterAdj[pi].size > 0) {
+        const pv = proxyVertices[pi];
+        const cands = [[Math.hypot(x - pv[0], y - pv[1], z - pv[2]), pi]];
+        for (const nb of clusterAdj[pi]) {
+          const nv = proxyVertices[nb];
+          cands.push([Math.hypot(x - nv[0], y - nv[1], z - nv[2]), nb]);
+        }
+        cands.sort((a, b) => a[0] - b[0]);
+        const top4 = cands.slice(0, Math.min(4, cands.length));
+        while (top4.length < 4) top4.push(top4[top4.length - 1]);
+        const invD = top4.map(([d]) => 1 / (d + 0.005));
+        const sum = invD.reduce((s, w) => s + w, 0);
+        influences[v] = top4.map(([, k]) => k);
+        weights[v] = invD.map(w => w / sum);
+      } else {
+        influences[v] = [pi, pi, pi, pi];
+        weights[v] = [1, 0, 0, 0];
+      }
       continue;
     }
 
@@ -216,6 +377,8 @@ export function buildSkirtProxyBinding(skirtMesh, options = {}) {
       pinnedProxyVerts: Array.from(proxyPinWeights).filter(w => w >= 0.999).length,
       pinY: +pinY.toFixed(4),
       fadeSpan: +fadeSpan.toFixed(4),
+      proxyCellSize: mainComp.length > 600 ? proxyCellSize : 0,
+      hasSkinPin,
     },
   };
 }

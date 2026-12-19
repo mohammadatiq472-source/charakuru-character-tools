@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {smoothstep} from './proxy.mjs';
 
 function clamp(x, lo, hi) {
   return Math.max(lo, Math.min(hi, x));
@@ -9,19 +10,25 @@ function clamp(x, lo, hi) {
  * Zero character hardcoding: reads only VRM humanoid bones and the live/rest
  * skirt proxy state exposed by `skirtSource.getProxyState()`.
  *
- * Includes a soft `deadzone` and tightened fore-aft scan window so slim skirts
- * only deflect arms gently while wide flared skirts smoothly part the arms.
+ * Uses an elliptical YZ contact window, top-3 robust outlier suppression,
+ * a soft deadzone, and a smooth softKnee curve so slim skirts stay close to
+ * natural arm swing while wide flared skirts smoothly part the arms.
  * When arms are clear of the skirt, deflection stays strictly 0.000 deg.
  */
 export function createSoftArmDeflector(vrm, skirtSource, options = {}) {
   const cfg = {
-    clothCompliance: options.clothCompliance ?? 0.45,
-    armShare: options.armShare ?? 0.72,
-    margin: options.margin ?? 0.006,
-    deadzone: options.deadzone ?? 0.008,
-    yPad: options.yPad ?? 0.048,
-    zPad: options.zPad ?? 0.042,
+    clothCompliance: options.clothCompliance ?? 0.55,
+    armShare: options.armShare ?? 0.80,
+    margin: options.margin ?? 0.005,
+    deadzone: options.deadzone ?? 0.010,
+    softKnee: options.softKnee ?? 0.018,
+    yPad: options.yPad ?? 0.042,
+    zPad: options.zPad ?? 0.036,
     maxDeflectDeg: options.maxDeflectDeg ?? 13.0,
+    autoFlareScale: options.autoFlareScale ?? true,
+    slimMaxDeflectDeg: options.slimMaxDeflectDeg ?? 6.8,
+    slimArmShare: options.slimArmShare ?? 0.64,
+    slimDeadzone: options.slimDeadzone ?? 0.011,
     omegaAttack: options.omegaAttack ?? 26.0,
     omegaRelease: options.omegaRelease ?? 12.0,
     maxSpeed: options.maxSpeed ?? 4.0,
@@ -34,6 +41,9 @@ export function createSoftArmDeflector(vrm, skirtSource, options = {}) {
   let appliedL = 0, appliedR = 0;
   let lastTargetDegL = 0, lastTargetDegR = 0;
   let lastPenMmL = 0, lastPenMmR = 0;
+  let flareRatio = null;
+  let flareT = 1;
+  let flareComputed = false;
 
   const h = vrm.humanoid;
   const raw = n => h.getRawBoneNode(n);
@@ -56,6 +66,54 @@ export function createSoftArmDeflector(vrm, skirtSource, options = {}) {
   const pSh = new THREE.Vector3();
   const pSample = new THREE.Vector3();
   const pSampleW = new THREE.Vector3();
+
+  function computeFlareProfile(proxyState) {
+    if (!cfg.autoFlareScale) {
+      flareRatio = null;
+      flareT = 1;
+      flareComputed = true;
+      return;
+    }
+    if (!lSh || !rSh || !proxyState?.refProxyXYZ || !proxyState?.hipsNode) {
+      flareRatio = null;
+      flareT = 1;
+      flareComputed = true;
+      return;
+    }
+    const lPos = new THREE.Vector3();
+    const rPos = new THREE.Vector3();
+    lSh.getWorldPosition(lPos);
+    rSh.getWorldPosition(rPos);
+    const shoulderHalfW = 0.5 * lPos.distanceTo(rPos);
+    if (shoulderHalfW < 0.04) {
+      flareRatio = null;
+      flareT = 1;
+      flareComputed = true;
+      return;
+    }
+    const hPos = new THREE.Vector3();
+    proxyState.hipsNode.getWorldPosition(hPos);
+    const minY = hPos.y - 0.35;
+    const maxY = hPos.y - 0.05;
+    const ref = proxyState.refProxyXYZ;
+    const vals = [];
+    for (let i = 0; i < proxyState.proxyCount; i++) {
+      const bi = i * 3;
+      const py = ref[bi + 1];
+      if (py >= minY && py <= maxY) vals.push(Math.abs(ref[bi] - hPos.x));
+    }
+    if (vals.length < 10) {
+      flareRatio = null;
+      flareT = 1;
+      flareComputed = true;
+      return;
+    }
+    vals.sort((a, b) => a - b);
+    const skirtHalfW = vals[Math.floor((vals.length - 1) * 0.99)];
+    flareRatio = skirtHalfW / shoulderHalfW;
+    flareT = smoothstep((flareRatio - 2.4) / 1.0);
+    flareComputed = true;
+  }
 
   function stepCriticallyDamped(x, v, target, omega, dt) {
     const f = 1 + 2 * dt * omega;
@@ -112,8 +170,11 @@ export function createSoftArmDeflector(vrm, skirtSource, options = {}) {
       const sz = pSample.z;
       const yWin = s.radius + cfg.yPad;
       const zWin = s.radius + cfg.zPad;
+      const invYWin = 1 / yWin;
+      const invZWin = 1 / zWin;
 
-      let maxSkirtOut = -1e9;
+      let top1 = -1e9, top2 = -1e9, top3 = -1e9;
+      let hitCount = 0;
       for (let i = 0; i < proxyCount; i++) {
         const bi = i * 3;
         pRest.set(refProxyXYZ[bi], refProxyXYZ[bi + 1], refProxyXYZ[bi + 2]);
@@ -123,22 +184,39 @@ export function createSoftArmDeflector(vrm, skirtSource, options = {}) {
         if (ex <= 0.01) continue;
         const ey = pRest.y + (pLive.y - pRest.y) * comp;
         const ez = pRest.z + (pLive.z - pRest.z) * comp;
-        if (Math.abs(ey - sy) <= yWin && Math.abs(ez - sz) <= zWin) {
-          if (ex > maxSkirtOut) maxSkirtOut = ex;
+        const dy = (ey - sy) * invYWin;
+        const dz = (ez - sz) * invZWin;
+        if (dy * dy + dz * dz <= 1) {
+          hitCount++;
+          if (ex > top1) { top3 = top2; top2 = top1; top1 = ex; }
+          else if (ex > top2) { top3 = top2; top2 = ex; }
+          else if (ex > top3) { top3 = ex; }
         }
       }
-      if (maxSkirtOut <= 0.01) continue;
-      const rawPen = (maxSkirtOut + s.radius) - sx;
-      const pen = rawPen - cfg.deadzone;
+      if (hitCount < 2) continue;
+      const effSkirtOut = (top1 + top2 + (hitCount >= 3 ? top3 : top2)) / 3;
+      if (effSkirtOut <= 0.01) continue;
+      const effDeadzone = cfg.autoFlareScale
+        ? cfg.slimDeadzone + (cfg.deadzone - cfg.slimDeadzone) * flareT
+        : cfg.deadzone;
+      const effArmShare = cfg.autoFlareScale
+        ? cfg.slimArmShare + (cfg.armShare - cfg.slimArmShare) * flareT
+        : cfg.armShare;
+      const rawPen = (effSkirtOut + s.radius) - sx;
+      const pen = rawPen - effDeadzone;
       if (pen > 0) {
         if (pen > maxPen) maxPen = pen;
+        const effPen = cfg.softKnee > 0 ? pen * smoothstep(pen / cfg.softKnee) : pen;
         const lever = Math.max(0.18, pSh.distanceTo(pSampleW));
-        const req = (pen * cfg.armShare) / lever;
+        const req = (effPen * effArmShare) / lever;
         if (req > maxReqRad) maxReqRad = req;
       }
     }
 
-    const maxRad = THREE.MathUtils.degToRad(cfg.maxDeflectDeg);
+    const effMaxDeg = cfg.autoFlareScale
+      ? cfg.slimMaxDeflectDeg + (cfg.maxDeflectDeg - cfg.slimMaxDeflectDeg) * flareT
+      : cfg.maxDeflectDeg;
+    const maxRad = THREE.MathUtils.degToRad(effMaxDeg);
     return {
       targetRad: clamp(maxReqRad, 0, maxRad),
       maxPenMm: maxPen * 1000,
@@ -156,6 +234,7 @@ export function createSoftArmDeflector(vrm, skirtSource, options = {}) {
     vrm.humanoid.update();
     vrm.scene.updateMatrixWorld(true);
     const proxyState = skirtSource.getProxyState();
+    if (!flareComputed) computeFlareProfile(proxyState);
     proxyState.hipsNode.getWorldPosition(hipsPos);
     proxyState.hipsNode.getWorldQuaternion(hipsQuat);
     hipsMat.compose(hipsPos, hipsQuat, unitScale);
@@ -217,6 +296,8 @@ export function createSoftArmDeflector(vrm, skirtSource, options = {}) {
       targetDegR: +lastTargetDegR.toFixed(2),
       maxPenMmL: +lastPenMmL.toFixed(1),
       maxPenMmR: +lastPenMmR.toFixed(1),
+      flareRatio: flareRatio === null ? null : +flareRatio.toFixed(2),
+      flareT: +flareT.toFixed(3),
     };
   }
 
@@ -226,7 +307,7 @@ export function createSoftArmDeflector(vrm, skirtSource, options = {}) {
     reset,
     setEnabled(on) { enabled = !!on; },
     isEnabled: () => enabled,
-    setConfig(partial = {}) { Object.assign(cfg, partial); },
+    setConfig(partial = {}) { Object.assign(cfg, partial); flareComputed = false; },
     getConfig: () => ({...cfg}),
     getStats,
   };

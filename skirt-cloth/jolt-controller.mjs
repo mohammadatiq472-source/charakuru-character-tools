@@ -145,7 +145,7 @@ export async function createJoltSkirtController(vrm, scene, options = {}) {
   const cfg = {
     gravityFactor: options.gravityFactor ?? 0.02,
     damping: options.damping ?? 0.30,
-    iterations: options.iterations ?? 10,
+    iterations: options.iterations ?? 6,
     maxSkinDistance: initMaxSkinDist,
     silhouetteStiffness: options.silhouetteStiffness ?? 8.0,
     silhouetteDamping: options.silhouetteDamping ?? 2.5,
@@ -155,6 +155,7 @@ export async function createJoltSkirtController(vrm, scene, options = {}) {
     bendCompliance: options.bendCompliance ?? 1.5e-4,
     autoFitArms: useAutoFit,
     bindCompanions: options.bindCompanions ?? true,
+    recomputeNormals: options.recomputeNormals ?? true,
     forearmRadius: options.forearmRadius ?? (fittedRadii ? fittedRadii.forearmRadius : 0.082),
     upperArmRadius: options.upperArmRadius ?? (fittedRadii ? fittedRadii.upperArmRadius : 0.055),
     handRadius: options.handRadius ?? (fittedRadii ? fittedRadii.handRadius : 0.052),
@@ -216,6 +217,7 @@ export async function createJoltSkirtController(vrm, scene, options = {}) {
 
   const tmpScale = new THREE.Vector3();
   const curHipsMat = new THREE.Matrix4();
+  const renderHipsMat = new THREE.Matrix4();
   const prevHipsPos = new THREE.Vector3();
   const prevHipsQuat = new THREE.Quaternion();
   const curHipsPos = new THREE.Vector3();
@@ -224,47 +226,69 @@ export async function createJoltSkirtController(vrm, scene, options = {}) {
   const interpQuat = new THREE.Quaternion();
   const subHipsMat = new THREE.Matrix4();
   const unitScale = new THREE.Vector3(1, 1, 1);
-  const targetV = new THREE.Vector3();
+  const tmpRVec3 = new J.RVec3(0, 0, 0);
+  const tmpVec3 = new J.Vec3(0, 0, 0);
+  const tmpQuat = new J.Quat(0, 0, 0, 1);
   const velJ = new J.Vec3(0, 0, 0);
   const segAxis = new THREE.Vector3();
-  const armSegBuf = new Float32Array(rigids.filter(r => r.isArm).length * 7);
+  const armRigidCount = rigids.filter(r => r.isArm).length;
+  const armSegBuf = new Float32Array(armRigidCount * 7);
+  const armMaxReachSq = new Float32Array(armRigidCount);
+
+  const freeList = [];
+  for (let i = 0; i < proxyCount; i++) {
+    if (proxy.proxyPinWeights[i] < 0.999) freeList.push(i);
+  }
+  const freeVertIndices = Int32Array.from(freeList);
 
   function applyHipsSkin(p3, q4, hard) {
-    const jp = new J.Vec3(p3.x, p3.y, p3.z);
-    const jq = new J.Quat(q4.x, q4.y, q4.z, q4.w);
-    const jm = matFactory.sRotationTranslation(jq, jp);
+    tmpVec3.Set(p3.x, p3.y, p3.z);
+    tmpQuat.Set(q4.x, q4.y, q4.z, q4.w);
+    const jm = matFactory.sRotationTranslation(tmpQuat, tmpVec3);
     posesArr.clear();
     posesArr.push_back(jm);
     sbMotion.SkinVertices(sbBody.GetCenterOfMassTransform(), posesArr.data(), 1, hard, world.GetTempAllocator());
-    J.destroy(jm); J.destroy(jq); J.destroy(jp);
+    J.destroy(jm);
   }
 
   function writeRenderFromJolt() {
     let maxPinErr = 0;
     let maxDev = 0;
-    const curMat = new THREE.Matrix4().compose(curHipsPos, curHipsQuat, unitScale);
-    const vTmp = new THREE.Vector3();
+    renderHipsMat.compose(curHipsPos, curHipsQuat, unitScale);
+    const m = renderHipsMat.elements;
+    const m0 = m[0], m1 = m[1], m2 = m[2];
+    const m4 = m[4], m5 = m[5], m6 = m[6];
+    const m8 = m[8], m9 = m[9], m10 = m[10];
+    const m12 = m[12], m13 = m[13], m14 = m[14];
+    const pinWeights = proxy.proxyPinWeights;
+
     for (let i = 0; i < proxyCount; i++) {
+      const bi = i * 3;
       const vp = sbMotion.GetVertex(i).mPosition;
       const x = vp.GetX(), y = vp.GetY(), z = vp.GetZ();
-      solvedProxyXYZ[i * 3] = x;
-      solvedProxyXYZ[i * 3 + 1] = y;
-      solvedProxyXYZ[i * 3 + 2] = z;
-      vTmp.set(refProxyXYZ[i * 3], refProxyXYZ[i * 3 + 1], refProxyXYZ[i * 3 + 2]).applyMatrix4(curMat);
-      refMovedXYZ[i * 3] = vTmp.x;
-      refMovedXYZ[i * 3 + 1] = vTmp.y;
-      refMovedXYZ[i * 3 + 2] = vTmp.z;
-      const d = Math.hypot(x - vTmp.x, y - vTmp.y, z - vTmp.z);
-      if (proxy.proxyPinWeights[i] >= 0.999 && d > maxPinErr) maxPinErr = d;
+      solvedProxyXYZ[bi] = x;
+      solvedProxyXYZ[bi + 1] = y;
+      solvedProxyXYZ[bi + 2] = z;
+      const rx = refProxyXYZ[bi], ry = refProxyXYZ[bi + 1], rz = refProxyXYZ[bi + 2];
+      const tx = m0 * rx + m4 * ry + m8 * rz + m12;
+      const ty = m1 * rx + m5 * ry + m9 * rz + m13;
+      const tz = m2 * rx + m6 * ry + m10 * rz + m14;
+      refMovedXYZ[bi] = tx;
+      refMovedXYZ[bi + 1] = ty;
+      refMovedXYZ[bi + 2] = tz;
+      const d = Math.hypot(x - tx, y - ty, z - tz);
+      if (pinWeights[i] >= 0.999 && d > maxPinErr) maxPinErr = d;
       if (d > maxDev) maxDev = d;
     }
 
-    for (let i = 0; i < origPosAttr.count; i++) {
+    const wRest = proxy.worldRest;
+    const rCount = origPosAttr.count;
+    for (let i = 0; i < rCount; i++) {
       const bi = i * 3;
-      vTmp.set(proxy.worldRest[bi], proxy.worldRest[bi + 1], proxy.worldRest[bi + 2]).applyMatrix4(curMat);
-      baseRenderXYZ[bi] = vTmp.x;
-      baseRenderXYZ[bi + 1] = vTmp.y;
-      baseRenderXYZ[bi + 2] = vTmp.z;
+      const rx = wRest[bi], ry = wRest[bi + 1], rz = wRest[bi + 2];
+      baseRenderXYZ[bi] = m0 * rx + m4 * ry + m8 * rz + m12;
+      baseRenderXYZ[bi + 1] = m1 * rx + m5 * ry + m9 * rz + m13;
+      baseRenderXYZ[bi + 2] = m2 * rx + m6 * ry + m10 * rz + m14;
     }
 
     updateRenderSkirt({
@@ -273,9 +297,9 @@ export async function createJoltSkirtController(vrm, scene, options = {}) {
       reference: refMovedXYZ,
       solved: solvedProxyXYZ,
       apply: applyTransfer,
-      recomputeNormals: true,
+      recomputeNormals: cfg.recomputeNormals,
     });
-    updateCompanionSkirtMeshes(companions, curMat, solvedProxyXYZ, refMovedXYZ);
+    updateCompanionSkirtMeshes(companions, renderHipsMat, solvedProxyXYZ, refMovedXYZ);
 
     return {waistPinErrorMm: maxPinErr * 1000, maxSkinDeviationMm: maxDev * 1000};
   }
@@ -307,10 +331,9 @@ export async function createJoltSkirtController(vrm, scene, options = {}) {
       const px = r.isArm && !armCollidersEnabled ? 0 : s.center.x;
       const py = r.isArm && !armCollidersEnabled ? -10 : s.center.y;
       const pz = r.isArm && !armCollidersEnabled ? 0 : s.center.z;
-      const pJ = new J.RVec3(px, py, pz);
-      const qJ = new J.Quat(s.quat.x, s.quat.y, s.quat.z, s.quat.w);
-      bodies.SetPositionAndRotation(r.body.GetID(), pJ, qJ, J.EActivation_Activate);
-      J.destroy(pJ); J.destroy(qJ);
+      tmpRVec3.Set(px, py, pz);
+      tmpQuat.Set(s.quat.x, s.quat.y, s.quat.z, s.quat.w);
+      bodies.SetPositionAndRotation(r.body.GetID(), tmpRVec3, tmpQuat, J.EActivation_Activate);
       r.prevPos.set(px, py, pz);
       r.prevQuat.copy(s.quat);
     }
@@ -318,7 +341,7 @@ export async function createJoltSkirtController(vrm, scene, options = {}) {
     lastStats = {...lastStats, ...diag, solveMs: 0};
   }
 
-  function step(dt = 1 / 60, substeps = 4) {
+  function step(dt = 1 / 60, substeps = 2) {
     if (disposed) return lastStats;
     const t0 = performance.now();
     vrm.scene.updateMatrixWorld(true);
@@ -326,7 +349,9 @@ export async function createJoltSkirtController(vrm, scene, options = {}) {
     curHipsMat.multiplyMatrices(hipsNode.matrixWorld, hipsRestInv);
     curHipsMat.decompose(curHipsPos, curHipsQuat, tmpScale);
     const samples = sampleBodyCapsules(vrm, cfg, radii);
-    const subDt = Math.max(1 / 480, Math.min(0.05, dt) / substeps);
+    const clampedDt = Math.min(0.05, dt);
+    const subDt = Math.max(1 / 480, clampedDt / substeps);
+    const margin = cfg.armYieldMargin;
 
     for (let sub = 0; sub < substeps; sub++) {
       const alpha = (sub + 1) / substeps;
@@ -339,7 +364,7 @@ export async function createJoltSkirtController(vrm, scene, options = {}) {
         const tz = r.isArm && !armCollidersEnabled ? 0 : s.center.z;
         interpPos.set(tx, ty, tz).lerp(r.prevPos, 1 - alpha);
         interpQuat.copy(r.prevQuat).slerp(s.quat, alpha);
-        if (r.isArm && armCollidersEnabled) {
+        if (sub === 0 && r.isArm && armCollidersEnabled) {
           segAxis.set(0, 1, 0).applyQuaternion(interpQuat);
           const off = armSegIdx * 7;
           armSegBuf[off] = interpPos.x - segAxis.x * r.halfH;
@@ -349,26 +374,33 @@ export async function createJoltSkirtController(vrm, scene, options = {}) {
           armSegBuf[off + 4] = interpPos.y + segAxis.y * r.halfH;
           armSegBuf[off + 5] = interpPos.z + segAxis.z * r.halfH;
           armSegBuf[off + 6] = r.radius;
+          const reach = r.radius + margin;
+          armMaxReachSq[armSegIdx] = reach * reach;
           armSegIdx++;
         }
-        const pJ = new J.RVec3(interpPos.x, interpPos.y, interpPos.z);
-        const qJ = new J.Quat(interpQuat.x, interpQuat.y, interpQuat.z, interpQuat.w);
-        bodies.MoveKinematic(r.body.GetID(), pJ, qJ, subDt);
-        J.destroy(pJ); J.destroy(qJ);
+        tmpRVec3.Set(interpPos.x, interpPos.y, interpPos.z);
+        tmpQuat.Set(interpQuat.x, interpQuat.y, interpQuat.z, interpQuat.w);
+        bodies.MoveKinematic(r.body.GetID(), tmpRVec3, tmpQuat, subDt);
       }
 
       interpPos.copy(prevHipsPos).lerp(curHipsPos, alpha);
       interpQuat.copy(prevHipsQuat).slerp(curHipsQuat, alpha);
       applyHipsSkin(interpPos, interpQuat, false);
 
-      if (cfg.silhouetteStiffness > 0) {
+      // Apply elastic silhouette spring once per frame (sub === 0) with full step dt
+      if (sub === 0 && cfg.silhouetteStiffness > 0) {
         subHipsMat.compose(interpPos, interpQuat, unitScale);
+        const m = subHipsMat.elements;
+        const m0 = m[0], m1 = m[1], m2 = m[2];
+        const m4 = m[4], m5 = m[5], m6 = m[6];
+        const m8 = m[8], m9 = m[9], m10 = m[10];
+        const m12 = m[12], m13 = m[13], m14 = m[14];
         const kStiff = cfg.silhouetteStiffness;
         const kDamp = cfg.silhouetteDamping;
-        const margin = cfg.armYieldMargin;
         const useMask = margin > 0 && armSegIdx > 0;
-        for (let i = 0; i < proxyCount; i++) {
-          if (proxy.proxyPinWeights[i] >= 0.999) continue;
+        const fCount = freeVertIndices.length;
+        for (let fi = 0; fi < fCount; fi++) {
+          const i = freeVertIndices[fi];
           const v = sbMotion.GetVertex(i);
           if (v.mInvMass <= 0) continue;
           const vp = v.mPosition;
@@ -380,26 +412,28 @@ export async function createJoltSkirtController(vrm, scene, options = {}) {
             let minClr = 1e9;
             for (let k = 0; k < armSegIdx; k++) {
               const off = k * 7;
-              const d = Math.sqrt(pointToSegmentDistSq(
+              const dSq = pointToSegmentDistSq(
                 px, py, pz,
                 armSegBuf[off], armSegBuf[off + 1], armSegBuf[off + 2],
                 armSegBuf[off + 3], armSegBuf[off + 4], armSegBuf[off + 5]
-              )) - armSegBuf[off + 6];
+              );
+              if (dSq >= armMaxReachSq[k]) continue;
+              const d = Math.sqrt(dSq) - armSegBuf[off + 6];
               if (d < minClr) minClr = d;
             }
-            mask = smoothstep(minClr / margin);
+            mask = minClr < margin ? smoothstep(minClr / margin) : 1;
           }
           const bi = i * 3;
-          targetV.set(refProxyXYZ[bi], refProxyXYZ[bi + 1], refProxyXYZ[bi + 2]).applyMatrix4(subHipsMat);
-          const dx = targetV.x - px;
-          const dy = targetV.y - py;
-          const dz = targetV.z - pz;
+          const rx = refProxyXYZ[bi], ry = refProxyXYZ[bi + 1], rz = refProxyXYZ[bi + 2];
+          const dx = (m0 * rx + m4 * ry + m8 * rz + m12) - px;
+          const dy = (m1 * rx + m5 * ry + m9 * rz + m13) - py;
+          const dz = (m2 * rx + m6 * ry + m10 * rz + m14) - pz;
           const effK = kStiff * mask;
           const effD = kDamp * (0.35 + 0.65 * mask);
           velJ.Set(
-            vx + (dx * effK - vx * effD) * subDt,
-            vy + (dy * effK - vy * effD) * subDt,
-            vz + (dz * effK - vz * effD) * subDt
+            vx + (dx * effK - vx * effD) * clampedDt,
+            vy + (dy * effK - vy * effD) * clampedDt,
+            vz + (dz * effK - vz * effD) * clampedDt
           );
           v.set_mVelocity(velJ);
         }
@@ -500,6 +534,9 @@ export async function createJoltSkirtController(vrm, scene, options = {}) {
         bodies.RemoveBody(id);
         bodies.DestroyBody(id);
       }
+      J.destroy(tmpRVec3);
+      J.destroy(tmpVec3);
+      J.destroy(tmpQuat);
       J.destroy(velJ);
       J.destroy(identityQ);
       J.destroy(matFactory);
