@@ -2,7 +2,7 @@
 
 [动作重定向、意图调度、情绪待机与中途打断](motion/performance.md) · [角色接入提示词](motion/INTEGRATION.md)
 
-[Body12 无头素体](body12/README.md) · [下载 GLB](body12/Body12.glb) · [接入提示词](body12/INTEGRATION.md)
+[Body12 无头素体（F02 v2.1 · 2026-12-20 更新：全四边/五趾/无缝腕/40 目标）](body12/README.md) · [下载 GLB](body12/Body12.glb) · [接入与替换提示词](body12/INTEGRATION.md)
 
 Editable Blender hair guides, modular wardrobes and unified Three.js contact. MIT · [English guide](docs/english.md)
 
@@ -28,6 +28,7 @@ Editable Blender hair guides, modular wardrobes and unified Three.js contact. MI
 ```sh
 npm ci --ignore-scripts
 npm test
+node body12/verify.mjs
 python sungroom/triangle_runs.py
 blender -b -t 2 --factory-startup --disable-autoexec --python-exit-code 1 -P sungroom/smoke_test.py
 ```

@@ -1,5 +1,10 @@
 # Body12 接入提示词
 
+> **从旧版（11F / 12A）替换升级到 F02 v2.1（2026-12-20）**：
+> 1. 同步替换 `body12/Body12.glb`（SHA256 `37cab059079c25a1c614057b836079a06c5b3a9feb5c41a366786982cd956dee`）、`body12/driver.mjs`（**双兼容** `40` 目标 `foldV21` 与旧版 `24/34` 目标 `fold10M`）和 `body12/neck.json`；
+> 2. 颈口现为 **22 个有序点**（中心 `[0, 1.459, 0.02946]`），接入自有头部时必须按新 `neck.json` 重新对齐颈圈；
+> 3. 切换后先跑 `node body12/verify.mjs`，再用角色自有动作复核肩胸、肘、膝、踝与衣发接触（保留旧版可回退副本）。
+
 把以下内容交给有权访问目标工程和此仓库的开发者或编程助手。请补充目标角色与工程路径。
 
 > 将 https://github.com/mohammadatiq472-source/charakuru-character-tools 的 body12/Body12.glb 作为独立无头素体接入当前角色工程。读取 body12/README.md、body12/neck.json、body12/driver.mjs 以及目标工程的现行交接和导入规则。先运行仓库的 node body12/verify.mjs。保留原角色、专属衣装和动画控制器，建立可回退的接入副本。
