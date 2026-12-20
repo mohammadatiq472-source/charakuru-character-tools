@@ -4,7 +4,7 @@
 
 [Body12 无头素体（F02 v2.1 · 2026-12-20 更新：全四边/五趾/无缝腕/40 目标）](body12/README.md) · [下载 GLB](body12/Body12.glb) · [接入与替换提示词](body12/INTEGRATION.md)
 
-Editable Blender hair guides, modular wardrobes and unified Three.js contact. MIT · [English guide](docs/english.md)
+Editable Blender hair guides, modular wardrobes and unified Three.js contact. [MITNC-1.0](LICENSE) · [English guide](docs/english.md)
 
 保留角色专属原装，给同一素体切换预先适配的衣片。换装后统一更新衣面和头发接触。工具示例继续使用程序生成的网格，可离线运行。另提供可独立使用的无头素体。
 

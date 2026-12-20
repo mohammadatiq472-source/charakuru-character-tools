@@ -6,7 +6,7 @@ Body12 is an editable headless skinned body for Blender and Three.js. Use metres
 
 ## 版本与边界
 
-F02 成熟均衡型，正式版 **v2.1**（全四边重构底盘 + 五趾分离双脚 + 无缝重桥接手腕 + 胸/腰/肚脐/锁骨/臀体量精雕 + 双 `Armature` Masked-DQS & `CorrectiveSmooth` 离线烘焙 **40** 个形态键）。此版本按仓库 [MIT 许可](../LICENSE) 提供。自行添加的头部、贴图和动作需要各自的使用许可。
+F02 成熟均衡型，正式版 **v2.1**（全四边重构底盘 + 五趾分离双脚 + 无缝重桥接手腕 + 胸/腰/肚脐/锁骨/臀体量精雕 + 双 `Armature` Masked-DQS & `CorrectiveSmooth` 离线烘焙 **40** 个形态键）。此版本按仓库 [MITNC-1.0 许可](../LICENSE) 提供。自行添加的头部、贴图和动作需要各自的使用许可。
 
 | 项目 | 约定 |
 | --- | --- |
