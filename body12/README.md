@@ -4,6 +4,8 @@
 
 Body12 is an editable headless skinned body for Blender and Three.js. Use metres, Y up, +Z forward. Attach your own head at the neck ring. The GLB includes no character head, hair, garments, textures or animations. Run `npm ci --ignore-scripts` and `node body12/verify.mjs` from the repository root. See [the integration brief](./INTEGRATION.md) for the handoff contract.
 
+> **平行新版（`body12/v2_2/`）**：如需使用带**规范化 14 岛正绕向 UV、2K 二次元皮肤贴图套件、MToon 1.0 多宿主材质/头部对齐与腋下权重平滑重烘（glTF `sparse` 仅 2.15 MB）**的升级版，请见 [v2_2/README_SKIN_PACK.md](./v2_2/README_SKIN_PACK.md)（与本目录 v2.1 平行共存，不影响任何既有 v2.1 接入）。
+
 ## 版本与边界
 
 F02 成熟均衡型，正式版 **v2.1**（全四边重构底盘 + 五趾分离双脚 + 无缝重桥接手腕 + 胸/腰/肚脐/锁骨/臀体量精雕 + 双 `Armature` Masked-DQS & `CorrectiveSmooth` 离线烘焙 **40** 个形态键）。此版本按仓库 [MITNC-1.0 许可](../LICENSE) 提供。自行添加的头部、贴图和动作需要各自的使用许可。
