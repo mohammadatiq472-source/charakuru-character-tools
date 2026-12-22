@@ -1,0 +1,35 @@
+{
+  "asset_name": "Body12_v3_Pro",
+  "codename": "Charakuru Body12 v3-Pro (SiroinoSotai CC0-1.0 Edition)",
+  "updated_at": "2026-12-22",
+  "copyright_attestation": "100% handcrafted CC0-1.0 base mesh (SiroinoSotai v1.0); zero AI-generated / Tripo / 3D-scan geometry; third-party brand logos excluded per upstream CC0 notice.",
+  "source": {
+    "name": "SiroinoSotai v1.0 (しろいの素体)",
+    "author": "Siroino Works",
+    "url": "https://booth.pm/ja/items/8268676",
+    "license": "CC0-1.0 Universal",
+    "zip_sha256": "c4ec2093659a75ca0c69ff18bed15ccd5f9d1a87136eded2d6c47bed63321c0a",
+    "blend_sha256": "d5bc3c6031d0f095c6ae509b19a71c3e2b33f3f9f1f43fbc4dc5b1132d7dd677",
+    "objects": [
+      "SiroinoSotai_PC (LOD0 16,704 tris)",
+      "SiroinoSotai_Mobile (LOD2 3,500 tris)",
+      "Armature (60 base bones -> normalized 62-bone Charakuru_Rig)"
+    ]
+  },
+  "default_basis_recipe": {
+    "All_L": 1.0,
+    "Breasts_LL": 1.0,
+    "Breasts_In": 0.25,
+    "calf_harmony_outer_mm": "+4.5 to +5.5 mm lateral/posterior gastrocnemius harmony"
+  },
+  "deliverables_sha256": {
+    "Body12_v3_pro.vrm": "e628a4fdcc887708dbe274c95906fa06f29aac99374591379631f67910a606a3",
+    "Body12_v3_pro.glb": "6e7dffc5c8b5e4e3bcc0dababb5fce7937e2052eceae48b1c77acf9621a7bbd6",
+    "Body12_v3_pro_LOD1.glb": "11abe90261374014345914e02c7789bdee0b8b2e51506664e123cc5d78509244",
+    "Body12_v3_pro_LOD2.glb": "6b78efccfe8757b43893a76811b9a7fc228634b36081f88b2f4de80e94cf0364"
+  },
+  "toolchain": {
+    "blender": "Blender 5.2.4 LTS (neutral FBX/GLB/OBJ exchange compatible with Blender 4.2 LTS)",
+    "runtime": "Three.js 0.170–0.180 + @pixiv/three-vrm 3.5.5 + @pixiv/three-vrm-materials-mtoon 3.5.5"
+  }
+}

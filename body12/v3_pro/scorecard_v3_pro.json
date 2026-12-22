@@ -1,0 +1,217 @@
+{
+  "asset": "Body12_v3_Pro (SiroinoSotai CC0-1.0 Edition)",
+  "generated_at": "2026-12-22",
+  "overall_status": "PASS (18/18 goals met)",
+  "goals": [
+    {
+      "id": "G01",
+      "name": "Copyright & Neutral Naming",
+      "status": "PASS",
+      "measured": {
+        "license": "CC0-1.0 Universal",
+        "rig": "Charakuru_Rig",
+        "forbidden_brand_hits": 0
+      }
+    },
+    {
+      "id": "G02",
+      "name": "LOD0 Geometry Budget & Symmetry",
+      "status": "PASS",
+      "measured": {
+        "tris": 16704,
+        "ngons": 0,
+        "non_manifold": 0,
+        "max_asym_mm": 0.0
+      }
+    },
+    {
+      "id": "G03",
+      "name": "Preset-4 Curvy Bishoujo + Outer Calf Harmony",
+      "status": "PASS",
+      "measured": {
+        "recipe": "All_L=1.0 + Breasts_LL=1.0 + Breasts_In=0.25 + calf_outer_+5.28mm",
+        "visual_verified": true
+      }
+    },
+    {
+      "id": "G04",
+      "name": "20 Real 3D Geometric Nails",
+      "status": "PASS",
+      "measured": {
+        "styles": [
+          "Basis",
+          "Nail_Round_UV1",
+          "Nail_Square_UV2",
+          "Nail_LongAlmond_UV3"
+        ],
+        "doubleSided": true
+      }
+    },
+    {
+      "id": "G05",
+      "name": "Grounding, Neck Contract & Custom Normals",
+      "status": "PASS",
+      "measured": {
+        "min_y_m": 0.0,
+        "neck_y_m": 1.459,
+        "neck_r_mm": [25.04, 28.16],
+        "has_custom_normals": true,
+        "cel_seam_step": 0
+      }
+    },
+    {
+      "id": "G06",
+      "name": "VRM 1.0 Normalized Identity Skeleton",
+      "status": "PASS",
+      "measured": {
+        "specVersion": "1.0",
+        "joints": 62,
+        "humanoid_bones": 51,
+        "max_rest_rot_deg": 0.0
+      }
+    },
+    {
+      "id": "G07",
+      "name": "6 Twist Bones via VRMC_node_constraint (No Private JS)",
+      "status": "PASS",
+      "measured": {
+        "wrist_120_mean_worst_pct": [3.93, 9.84],
+        "upperArm_90_mean_worst_pct": [5.47, 11.43],
+        "upperLeg_90_mean_worst_pct": [4.08, 9.08]
+      }
+    },
+    {
+      "id": "G08",
+      "name": "Native Breast VRMC_springBone + Colliders",
+      "status": "PASS",
+      "measured": {
+        "chains": 2,
+        "colliders": 4,
+        "stiffness": 2.2,
+        "dragForce": 0.65,
+        "gravityPower": 0.12
+      }
+    },
+    {
+      "id": "G09",
+      "name": "Pure LBS Deformation & Arm-Down Zero Chest Clip",
+      "status": "PASS",
+      "measured": {
+        "arm_down_75_pen": 0,
+        "arm_down_75_axilla_fold_mm": 0.0,
+        "arm_down_80_pen": 0,
+        "arm_down_80_axilla_fold_mm": 0.72,
+        "armpit_edge_ratio": [0.4554, 0.4349]
+      }
+    },
+    {
+      "id": "G10",
+      "name": "20 Real VRMA Motion Clips Stress Test",
+      "status": "PASS",
+      "measured": {
+        "clips_passed": "20/20",
+        "nan_verts": 0,
+        "console_errors": 0
+      }
+    },
+    {
+      "id": "G11",
+      "name": "100% Morph Targets with Inverse-Skinned NORMAL Deltas",
+      "status": "PASS",
+      "measured": {
+        "targets_with_normal_delta": "48/48 (100%)"
+      }
+    },
+    {
+      "id": "G12",
+      "name": "Commercial UV Efficiency & Anti-Bleed",
+      "status": "PASS",
+      "measured": {
+        "pos_area_pct": 72.27,
+        "neg_faces": 0,
+        "rotate": false,
+        "min_margin_px_2k": 33.42,
+        "mip4_max_bleed_lt_0_01": true
+      }
+    },
+    {
+      "id": "G13",
+      "name": "Porcelain-White Anime Skin & ORM GPU VRAM <= 15 MB",
+      "status": "PASS",
+      "measured": {
+        "vram_rgba8_mip_mb": 13.333,
+        "embedded_pngs": 4,
+        "pure_white_clipped_pct": 0.0
+      }
+    },
+    {
+      "id": "G14",
+      "name": "Native Self-Contained VRM 1.0 + MToon 1.0",
+      "status": "PASS",
+      "measured": {
+        "vrm_file": "Body12_v3_pro.vrm",
+        "size_mb": 5.29,
+        "three_vrm_errors": 0,
+        "three_vrm_warnings": 0,
+        "sparse_morph_compression": "12.295 MB -> 5.290 MB (-56.97%), maxPosDiff=0.000000mm, maxNrmDiff=0.0000000"
+      }
+    },
+    {
+      "id": "G15",
+      "name": "4-Host Real WebGL Lighting Audit",
+      "status": "PASS",
+      "measured": {
+        "hosts": [
+          "Studio ACES",
+          "Charakuru Stage NoToneMapping",
+          "Jolt Indoor Warm",
+          "World Outdoor ShadowMap"
+        ],
+        "blowout_pct": 0.0,
+        "muddy_gray_pct": 0.0,
+        "warm_peach_shade_pct": 100.0
+      }
+    },
+    {
+      "id": "G16",
+      "name": "17 Dress-Up Anatomical Masks & Shrink/Heel Morphs",
+      "status": "PASS",
+      "measured": {
+        "masks": 17,
+        "verts_covered": "8421/8421 (100%)",
+        "lr_diff": 0,
+        "heels_lift_mm": 26.76,
+        "highheels_lift_mm": 42.87
+      }
+    },
+    {
+      "id": "G17",
+      "name": "LOD0 / LOD1 / LOD2 Tiered Assets",
+      "status": "PASS",
+      "measured": {
+        "lod0_tris": 16704,
+        "lod1_tris": 8686,
+        "lod2_tris": 3500,
+        "skin_rgb_diff_across_lods": 0,
+        "lod1_mb": 3.054,
+        "lod2_mb": 1.55
+      }
+    },
+    {
+      "id": "G18",
+      "name": "Neutral Cross-DCC Masters & Parallel Comparison vs v2.2",
+      "status": "PASS",
+      "measured": {
+        "fbx_roundtrip_drift": 0.0,
+        "glb_roundtrip_drift": 0.0,
+        "tris_vs_v2_2": "-56.85%",
+        "vram_vs_v2_2_mb": "13.33 vs 13.67 (LOD2 5.33)"
+      }
+    }
+  ],
+  "notes": [
+    "LOD1 lateral upper-thigh decimation has mild facet angularity (IoU 0.9743 vs LOD2 0.9834); use LOD0 for close-up showcase shots.",
+    "Single-bone -80 deg arm-down (clavicle/shoulder locked at 0 deg) shows minor outer-deltoid squaring; standard VRMA clips distribute -10..-15 deg onto shoulder bones.",
+    "UpperArm_Twist / UpperLeg_Twist use weight=-0.5 VRMC_node_constraint roll constraints (verified in @pixiv/three-vrm 3.5.5); if importing into strict Unity UniVRM clamping [0,1], pair with an aim+roll helper node."
+  ]
+}

@@ -2,7 +2,7 @@
 
 [动作重定向、意图调度、情绪待机与中途打断](motion/performance.md) · [角色接入提示词](motion/INTEGRATION.md)
 
-[Body12 无头素体（F02 v2.1 · 2026-12-20 更新：全四边/五趾/无缝腕/40 目标）](body12/README.md) · [下载 GLB](body12/Body12.glb) · [接入与替换提示词](body12/INTEGRATION.md)
+[Body12 无头素体（**v3-Pro 当前主推默认** · CC0-1.0 · 原生自包含 VRM 1.0 · 5.29 MB）](body12/v3_pro/README.md) · [下载 VRM 1.0](body12/v3_pro/Body12_v3_pro.vrm) · [接入提示词](body12/INTEGRATION.md) · [历史版 v2.1/v2.2](body12/README.md)
 
 Editable Blender hair guides, modular wardrobes and unified Three.js contact. [MITNC-1.0](LICENSE) · [English guide](docs/english.md)
 
@@ -28,6 +28,7 @@ Editable Blender hair guides, modular wardrobes and unified Three.js contact. [M
 ```sh
 npm ci --ignore-scripts
 npm test
+node body12/v3_pro/verify_v3_pro.mjs
 node body12/verify.mjs
 python sungroom/triangle_runs.py
 blender -b -t 2 --factory-startup --disable-autoexec --python-exit-code 1 -P sungroom/smoke_test.py

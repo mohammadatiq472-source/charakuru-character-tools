@@ -1,10 +1,17 @@
 # Body12 · 无头共享素体
 
-[下载 Body12.glb](./Body12.glb) · [接入提示词](./INTEGRATION.md) · [颈口数据](./neck.json) · [Three.js 驱动](./driver.mjs) · [验证](./verify.mjs)
+> **★ 当前默认主推版本：[`body12/v3_pro/`（Body12 v3-Pro · 2026-12-22）](./v3_pro/README.md)**  
+> 新项目与角色换装默认请直接使用 **[`Body12_v3_pro.vrm`](./v3_pro/Body12_v3_pro.vrm)**（`5.29 MB` 原生自包含 **VRM 1.0 + MToon 1.0**，100% 手工四边 **CC0-1.0** 底盘，零私有 JS 驱动，62 骨 `0°` 标准静止姿态 + 6 Twist 骨 + 双胸 SpringBone + 48 形态键含法线增量 + 17 解剖遮罩 + LOD0/1/2，GPU 显存 `13.33 MB`）。验证命令：`node body12/v3_pro/verify_v3_pro.mjs`。
 
-Body12 is an editable headless skinned body for Blender and Three.js. Use metres, Y up, +Z forward. Attach your own head at the neck ring. The GLB includes no character head, hair, garments, textures or animations. Run `npm ci --ignore-scripts` and `node body12/verify.mjs` from the repository root. See [the integration brief](./INTEGRATION.md) for the handoff contract.
+---
 
-> **平行新版（`body12/v2_2/`）**：如需使用带**规范化 14 岛正绕向 UV、2K 二次元皮肤贴图套件、MToon 1.0 多宿主材质/头部对齐与腋下权重平滑重烘（glTF `sparse` 仅 2.15 MB）**的升级版，请见 [v2_2/README_SKIN_PACK.md](./v2_2/README_SKIN_PACK.md)（与本目录 v2.1 平行共存，不影响任何既有 v2.1 接入）。
+## 历史兼容归档版（v2.1 · 本目录）
+
+[下载 Body12.glb (v2.1)](./Body12.glb) · [接入提示词](./INTEGRATION.md) · [颈口数据 (v2.1)](./neck.json) · [Three.js 驱动 (v2.1)](./driver.mjs) · [验证 (v2.1)](./verify.mjs)
+
+Body12 v2.1 is kept here for backward compatibility with existing avatars. For all new work, use **[Body12 v3-Pro (`body12/v3_pro/Body12_v3_pro.vrm`)](./v3_pro/README.md)**. Use metres, Y up, +Z forward. Attach your own head at the neck ring. Run `npm ci --ignore-scripts` and `node body12/v3_pro/verify_v3_pro.mjs` (or `node body12/verify.mjs` for legacy v2.1) from the repository root. See [the integration brief](./INTEGRATION.md) for the handoff contract.
+
+> **历史平行归档（`body12/v2_2/`）**：F02 v2.2 皮肤贴图/UV 归档版见 [v2_2/README_SKIN_PACK.md](./v2_2/README_SKIN_PACK.md)（与 v2.1 一并保留以兼容既有接入）。
 
 ## 版本与边界
 

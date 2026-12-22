@@ -2,7 +2,7 @@
 
 [Motion retargeting and emotional idle](../motion/performance.md#english)
 
-Use the Blender and Three.js modules independently. The optional [Body12 headless rig](../body12/README.md) comes with [integration instructions](../body12/INTEGRATION.md). It includes no head, textures, or animation clips. The tests generate their own geometry.
+Use the Blender and Three.js modules independently. The primary **[Body12 v3-Pro headless chassis](../body12/v3_pro/README.md)** ships as a CC0-1.0 native self-contained VRM 1.0 (`5.29 MB`, `13.33 MB` VRAM, LOD0/LOD1/LOD2, 17 dress-up masks, zero private JS driver) alongside legacy [v2.1/v2.2](../body12/README.md) and [integration instructions](../body12/INTEGRATION.md). The unit tests generate their own geometry.
 
 ## Garment fitting
 
