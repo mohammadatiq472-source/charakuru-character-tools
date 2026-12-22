@@ -1,0 +1,105 @@
+{
+  "glb": "Body12_v2_2.glb",
+  "sha256": "c1947872577a3aad8a7eafeb3abaea3ac368ebe099cc838e9f1b71d0c3d5bdc1",
+  "bytes": 2257504,
+  "bones": 54,
+  "neck_ring_verts": 22,
+  "verts_uv_split": 20955,
+  "indices": 116136,
+  "targets": 40,
+  "twist_invariance_60deg": "PASS",
+  "wrist_retention_pct": {
+    "90": 91.74,
+    "120": 85.78
+  },
+  "mask_tris": {
+    "MASK_neck": 328,
+    "MASK_chest": 4102,
+    "MASK_belly_waist": 3040,
+    "MASK_pelvis_glute": 3562,
+    "MASK_upper_arm_L": 805,
+    "MASK_upper_arm_R": 805,
+    "MASK_forearm_L": 2510,
+    "MASK_forearm_R": 2510,
+    "MASK_hand_L": 2622,
+    "MASK_hand_R": 2622,
+    "MASK_thigh_L": 2554,
+    "MASK_thigh_R": 2554,
+    "MASK_calf_L": 3488,
+    "MASK_calf_R": 3488,
+    "MASK_foot_L": 1592,
+    "MASK_foot_R": 1592
+  },
+  "parity_poses": [
+    {
+      "name": "rest",
+      "max_mm": 0.0004,
+      "p95_mm": 0.0004
+    },
+    {
+      "name": "elbow_L_95",
+      "max_mm": 0.0004,
+      "p95_mm": 0.0004
+    },
+    {
+      "name": "elbow_R_119",
+      "max_mm": 0.0004,
+      "p95_mm": 0.0004
+    },
+    {
+      "name": "apose_65",
+      "max_mm": 0.001,
+      "p95_mm": 0.0004
+    },
+    {
+      "name": "raise_60",
+      "max_mm": 0.0009,
+      "p95_mm": 0.0004
+    },
+    {
+      "name": "reach_fwd_65",
+      "max_mm": 0.001,
+      "p95_mm": 0.0004
+    },
+    {
+      "name": "sit_90_92",
+      "max_mm": 0.0032,
+      "p95_mm": 0.0026
+    },
+    {
+      "name": "deep_57_112",
+      "max_mm": 0.0021,
+      "p95_mm": 0.0017
+    },
+    {
+      "name": "hip_ext_32",
+      "max_mm": 0.0022,
+      "p95_mm": 0.002
+    },
+    {
+      "name": "fwd_bend_25",
+      "max_mm": 0.0006,
+      "p95_mm": 0.0004
+    },
+    {
+      "name": "ankle_dorsi_25",
+      "max_mm": 0.0005,
+      "p95_mm": 0.0004
+    },
+    {
+      "name": "ankle_plantar_35",
+      "max_mm": 0.0004,
+      "p95_mm": 0.0004
+    },
+    {
+      "name": "wrist_L_90",
+      "max_mm": 0.0004,
+      "p95_mm": 0.0004
+    },
+    {
+      "name": "wrist_L_120",
+      "max_mm": 0.0006,
+      "p95_mm": 0.0004
+    }
+  ]
+}

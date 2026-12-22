@@ -85,6 +85,24 @@ export function createFoldDriverV21(T, m, options = {}) {
     return fallbackIdx
   }
 
+  function resolveTwistBone(explicitName, vrmKey, defaultName, fallbackIdx) {
+    if (explicitName) {
+      if (boneIndexByName.has(explicitName)) return boneIndexByName.get(explicitName)
+      const stripped = explicitName.replace(/\./g, '')
+      if (boneIndexByName.has(stripped)) return boneIndexByName.get(stripped)
+    }
+    if (humanoid?.getRawBoneNode && vrmKey) {
+      const node = humanoid.getRawBoneNode(vrmKey)
+      if (node) {
+        const direct = bones.indexOf(node)
+        if (direct >= 0) return direct
+        if (node.name && boneIndexByName.has(node.name)) return boneIndexByName.get(node.name)
+      }
+    }
+    if (defaultName && boneIndexByName.has(defaultName)) return boneIndexByName.get(defaultName)
+    return fallbackIdx
+  }
+
   function resolveParentIndex(boneIdx, sfx) {
     const parent = bones[boneIdx]?.parent
     if (parent) {
@@ -111,6 +129,11 @@ export function createFoldDriverV21(T, m, options = {}) {
     return [idx, e[1], e[2], e[3], resolveParentIndex(idx, e[1])]
   })
   const ankles = (d.ankles || []).map(e => [resolveBoneIndex('ankles', e), e[1], e[2]])
+  const forearmTwists = (d.forearmTwists || []).map(([twIdx, hdIdx, sfx, twName, hdName]) => [
+    resolveTwistBone(twName, null, `lower_arm_twist${sfx}`, twIdx),
+    resolveTwistBone(hdName, sfx === 'L' ? 'leftHand' : 'rightHand', `hand${sfx}`, hdIdx),
+    sfx,
+  ])
 
   // Pre-cache only the 40 managed fold target indices so external morph targets are preserved.
   const managedSet = new Set()
@@ -219,6 +242,15 @@ export function createFoldDriverV21(T, m, options = {}) {
       const plantar = Math.max(0, Math.min(35, Math.atan2(-vec.y, vec.z) / rad))
       setTarget(`Ankle_${sfx}_Dorsi25`, clamp01(dorsi / 25))
       setTarget(`Ankle_${sfx}_Plantar35`, clamp01(plantar / 35))
+    }
+
+    for (const [twistIdx, handIdx] of forearmTwists) {
+      if (twistIdx < 0 || handIdx < 0 || !bones[twistIdx] || !bones[handIdx]) continue
+      const qHand = deltaFromRest(handIdx)
+      const len = Math.hypot(qHand.z, qHand.w)
+      const qTwist = len > 1e-6 ? new T.Quaternion(0, 0, qHand.z / len, qHand.w / len) : new T.Quaternion()
+      if (qTwist.w < 0) qTwist.set(-qTwist.x, -qTwist.y, -qTwist.z, -qTwist.w)
+      bones[twistIdx].quaternion.copy(restLocal[twistIdx]).multiply(new T.Quaternion().slerp(qTwist, 0.55))
     }
   }
 

@@ -110,11 +110,11 @@ function hexToLinearRgb(hex) {
 
 export function createBody12MToonSkin(THREE, MToonMaterial, textureLoader, texDirUrl = './textures', options = {}) {
   const baseUrl = texDirUrl.replace(/\/$/, '')
-  const mapLoaded = loadTex(THREE, textureLoader, `${baseUrl}/body12_basecolor_2k.png`, true)
-  const shadeLoaded = loadTex(THREE, textureLoader, `${baseUrl}/body12_shade_sss_2k.png`, true)
-  const shiftLoaded = loadTex(THREE, textureLoader, `${baseUrl}/body12_shading_shift_2k.png`, false)
-  const rimLoaded = loadTex(THREE, textureLoader, `${baseUrl}/body12_spec_rim_mask_2k.png`, false)
-  const matcapLoaded = loadTex(THREE, textureLoader, `${baseUrl}/body12_matcap_silk_512.png`, true)
+  const mapLoaded = loadTex(THREE, textureLoader, `${baseUrl}/body12_basecolor_1k.png`, true)
+  const shadeLoaded = loadTex(THREE, textureLoader, `${baseUrl}/body12_shade_sss_512.png`, true)
+  const shiftLoaded = loadTex(THREE, textureLoader, `${baseUrl}/body12_shading_shift_512.png`, false)
+  const rimLoaded = loadTex(THREE, textureLoader, `${baseUrl}/body12_spec_rim_mask_1k.png`, false)
+  const matcapLoaded = loadTex(THREE, textureLoader, `${baseUrl}/body12_matcap_silk_256.png`, true)
 
   const map = mapLoaded.tex
   const shadeMap = shadeLoaded.tex
@@ -292,6 +292,8 @@ export function matchHeadMToon(bodyMat, headMat, opts = {}) {
 
 export function attachBody12MToonSkin(THREE, MToonMaterial, mesh, textureLoader, texDirUrl = './textures', options = {}) {
   const surfaceMat = createBody12MToonSkin(THREE, MToonMaterial, textureLoader, texDirUrl, options)
+  mesh.castShadow = options.castShadow ?? true
+  mesh.receiveShadow = options.receiveShadow ?? false
   if (!options.outline) {
     mesh.material = surfaceMat
     return { surface: surfaceMat, outline: null, material: surfaceMat }
@@ -318,9 +320,9 @@ export function attachBody12MToonSkin(THREE, MToonMaterial, mesh, textureLoader,
   outlineMat.isOutline = true
   outlineMat.side = THREE.BackSide
   outlineMat.outlineWidthMode = 'worldCoordinates'
-  outlineMat.outlineWidthFactor = oCfg.widthMeters ?? 0.00037
-  outlineMat.outlineColorFactor = new THREE.Color(oCfg.color ?? '#5a3a3a')
-  outlineMat.outlineLightingMixFactor = oCfg.lightingMix ?? 0.12
+  outlineMat.outlineWidthFactor = oCfg.widthMeters ?? 0.0011
+  outlineMat.outlineColorFactor = new THREE.Color(oCfg.color ?? '#6b4745')
+  outlineMat.outlineLightingMixFactor = oCfg.lightingMix ?? 0.25
   outlineMat.uniformsNeedUpdate = true
 
   const geom = mesh.geometry
@@ -343,13 +345,12 @@ export function attachBody12MToonSkin(THREE, MToonMaterial, mesh, textureLoader,
 
 export function createBody12StandardSkinFallback(THREE, textureLoader, texDirUrl = './textures', options = {}) {
   const baseUrl = texDirUrl.replace(/\/$/, '')
-  const mapLoaded = loadTex(THREE, textureLoader, `${baseUrl}/body12_basecolor_2k.png`, true)
-  const roughLoaded = loadTex(THREE, textureLoader, `${baseUrl}/body12_roughness_2k.png`, false)
-  const normalLoaded = loadTex(THREE, textureLoader, `${baseUrl}/body12_normal_2k.png`, false)
+  const mapLoaded = loadTex(THREE, textureLoader, `${baseUrl}/body12_basecolor_1k.png`, true)
+  const roughLoaded = loadTex(THREE, textureLoader, `${baseUrl}/body12_roughness_512.png`, false)
 
   const map = mapLoaded.tex
   const rough = roughLoaded.tex
-  const normalMap = normalLoaded.tex
+  const normalMap = options.normalMap ?? null
 
   const s = options.normalStrength ?? 0.20
   const hasTangent = options.hasTangent ?? Boolean(options.mesh?.geometry?.attributes?.tangent)
@@ -398,7 +399,7 @@ export function createBody12StandardSkinFallback(THREE, textureLoader, texDirUrl
     rimColor: options.rimColor,
   })
 
-  const textures = { map, rough, normalMap }
+  const textures = normalMap ? { map, rough, normalMap } : { map, rough }
   mat.userData.setSkinTint = setSkinTint
   mat.userData.presets = SKIN_PRESETS
   mat.userData.lightingProfiles = LIGHTING_PROFILES
@@ -406,7 +407,6 @@ export function createBody12StandardSkinFallback(THREE, textureLoader, texDirUrl
   mat.userData.ready = Promise.all([
     mapLoaded.ready,
     roughLoaded.ready,
-    normalLoaded.ready,
   ]).then(() => undefined)
   mat.userData.dispose = () => {
     for (const tex of Object.values(textures)) {
@@ -460,7 +460,7 @@ export function exportBody12VrmMToonExtension(options = {}) {
   const outline = options.outline
     ? (typeof options.outline === 'object' ? options.outline : {})
     : null
-  const outlineColor = outline ? hexToLinearRgb(outline.color ?? '#5a3a3a') : [0, 0, 0]
+  const outlineColor = outline ? hexToLinearRgb(outline.color ?? '#6b4745') : [0, 0, 0]
 
   return {
     specVersion: '1.0',
@@ -469,30 +469,30 @@ export function exportBody12VrmMToonExtension(options = {}) {
     shadeColorFactor: [shadeR * albedoScale, shadeG * albedoScale, shadeB * albedoScale],
     shadingShiftFactor: options.shadingShiftFactor ?? lp.shiftFactor,
     shadingShiftTexture: {
-      uri: `${baseUrl}/body12_shading_shift_2k.png`,
+      uri: `${baseUrl}/body12_shading_shift_512.png`,
       scale: options.shadingShiftTextureScale ?? lp.shiftScale,
     },
     shadingToonyFactor: options.shadingToonyFactor ?? lp.toony,
     giEqualizationFactor: options.giEqualizationFactor ?? 0.78,
     matcapFactor: [mg * 1.0, mg * 0.88, mg * 0.80],
     matcapTexture: {
-      uri: `${baseUrl}/body12_matcap_silk_512.png`,
+      uri: `${baseUrl}/body12_matcap_silk_256.png`,
     },
     parametricRimColorFactor: rimCol,
     rimMultiplyTexture: {
-      uri: `${baseUrl}/body12_spec_rim_mask_2k.png`,
+      uri: `${baseUrl}/body12_spec_rim_mask_1k.png`,
     },
     rimLightingMixFactor: options.rimLightingMixFactor ?? lp.rimMix,
     parametricRimFresnelPowerFactor: options.parametricRimFresnelPowerFactor ?? 4.0,
     parametricRimLiftFactor: options.parametricRimLiftFactor ?? 0.0,
     outlineWidthMode: outline ? 'worldCoordinates' : 'none',
-    outlineWidthFactor: outline ? (outline.widthMeters ?? 0.00037) : 0,
+    outlineWidthFactor: outline ? (outline.widthMeters ?? 0.0011) : 0,
     outlineColorFactor: outlineColor,
-    outlineLightingMixFactor: outline ? (outline.lightingMix ?? 0.12) : 0,
+    outlineLightingMixFactor: outline ? (outline.lightingMix ?? 0.25) : 0,
     colorSpaceContract: {
-      warning: 'VRM 1.0 / glTF loaders may decode shadingShiftTexture and rimMultiplyTexture as sRGB if not explicitly forced to linear (NoColorSpace). Force linear colorSpace on body12_shading_shift_2k.png and body12_spec_rim_mask_2k.png to avoid gamma-shifted shading thresholds and rim masks.',
-      srgbTextures: ['body12_basecolor_2k.png', 'body12_shade_sss_2k.png', 'body12_matcap_silk_512.png'],
-      linearTextures: ['body12_shading_shift_2k.png', 'body12_spec_rim_mask_2k.png'],
+      warning: 'VRM 1.0 / glTF loaders may decode shadingShiftTexture and rimMultiplyTexture as sRGB if not explicitly forced to linear (NoColorSpace). Force linear colorSpace on body12_shading_shift_512.png and body12_spec_rim_mask_1k.png to avoid gamma-shifted shading thresholds and rim masks.',
+      srgbTextures: ['body12_basecolor_1k.png', 'body12_shade_sss_512.png', 'body12_matcap_silk_256.png'],
+      linearTextures: ['body12_shading_shift_512.png', 'body12_spec_rim_mask_1k.png'],
     },
   }
 }
