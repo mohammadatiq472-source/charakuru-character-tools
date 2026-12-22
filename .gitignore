@@ -11,5 +11,6 @@ __pycache__/
 *.mp4
 *.png
 *.jpg
+!couture-pipeline/showcase/*.jpg
 *.zip
 .DS_Store
