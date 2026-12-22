@@ -72,12 +72,12 @@ fs.mkdirSync(outDir, { recursive: true });
         if (b('leftLowerArm')) b('leftLowerArm').rotation.y = THREE.MathUtils.degToRad(-8);
         if (b('rightLowerArm')) b('rightLowerArm').rotation.y = THREE.MathUtils.degToRad(8);
       } else if (mode === 'walk') {
-        // Natural graceful runway/anime step (smooth leg lift testing skirt spring colliders!)
-        if (b('leftUpperLeg')) b('leftUpperLeg').rotation.x = THREE.MathUtils.degToRad(28);
-        if (b('leftLowerLeg')) b('leftLowerLeg').rotation.x = THREE.MathUtils.degToRad(-24);
-        if (b('leftFoot')) b('leftFoot').rotation.x = THREE.MathUtils.degToRad(8);
-        if (b('rightUpperLeg')) b('rightUpperLeg').rotation.x = THREE.MathUtils.degToRad(-14);
-        if (b('rightLowerLeg')) b('rightLowerLeg').rotation.x = THREE.MathUtils.degToRad(-12);
+        // Natural graceful runway/anime step (verified VRM 1.0 axes: UpperLeg -X = forward, LowerLeg +X = backward knee flex!)
+        if (b('leftUpperLeg')) b('leftUpperLeg').rotation.x = THREE.MathUtils.degToRad(-28);
+        if (b('leftLowerLeg')) b('leftLowerLeg').rotation.x = THREE.MathUtils.degToRad(24);
+        if (b('leftFoot')) b('leftFoot').rotation.x = THREE.MathUtils.degToRad(-8);
+        if (b('rightUpperLeg')) b('rightUpperLeg').rotation.x = THREE.MathUtils.degToRad(14);
+        if (b('rightLowerLeg')) b('rightLowerLeg').rotation.x = THREE.MathUtils.degToRad(12);
         if (b('leftUpperArm')) { b('leftUpperArm').rotation.z = THREE.MathUtils.degToRad(-64); b('leftUpperArm').rotation.x = THREE.MathUtils.degToRad(-12); }
         if (b('rightUpperArm')) { b('rightUpperArm').rotation.z = THREE.MathUtils.degToRad(64); b('rightUpperArm').rotation.x = THREE.MathUtils.degToRad(14); }
         if (b('spine')) b('spine').rotation.y = THREE.MathUtils.degToRad(8);

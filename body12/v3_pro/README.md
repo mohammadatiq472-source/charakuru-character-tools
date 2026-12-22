@@ -85,4 +85,5 @@ function update(dt) {
 ### 跨引擎与 DCC 注意事项
 - **Blender 4.2 / 5.2**：可直接导入 `Body12_v3_pro.glb`（或安装 VRM Add-on 导入 `.vrm`），保留 `48` 个形态键、62 根 `Charakuru_Rig` 骨骼与锁定颈口平滑法线；导入时请勿合并 UV 缝顶点。
 - **衣下皮肤隐藏**：换装时按 [`anatomical_masks_v3_pro.json`](./anatomical_masks_v3_pro.json) 的 17 组三角索引剔除衣下皮肤，或直接拉满对应 `*_OFF` 形态键 / 局部 `*_Slim` 防穿模收肉键（所有收肉/高跟键在颈口 12 顶点处位移严格为 `0.000 mm`）。
+- **裸肩 / 露腋角色注意（待 `v3.1-Pro` 上游拓扑修复）**：原生 `Body12_v3_pro.vrm` 在上臂根部 `|X| ∈ [0.182, 0.221]` 存在 `4.0 cm` 过渡环缺失与肩臂权重外偏（详见 [`KNOWN_ISSUES.md`](./KNOWN_ISSUES.md)）。制作无袖/露肩服装时请在合包阶段执行裸肩权重中心化重校，并通过 `couture-pipeline/scripts/verify_garment_rig_qa.py` 与 `capture_action_stress.cjs` 复核。
 - **Unity UniVRM 1.0 提示**：`UpperArm_Twist` / `UpperLeg_Twist` 在 VRM 1.0 中使用 `weight = -0.5` 的 `roll` 约束（`@pixiv/three-vrm 3.5.5` 原生精确支持）；若目标 Unity UniVRM 版本将 roll 权重硬钳位到 `[0, 1]`，请在该工程侧为上臂/大腿 Twist 改挂反轴 Aim+Roll 辅助节点。

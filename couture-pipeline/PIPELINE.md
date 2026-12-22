@@ -65,10 +65,11 @@ Z_vrm = -Y_bl
   - `SKIRT_WAIST_Z = 1.028 m` → `SKIRT_HEM_Z = 0.706 m`; `PETTICOAT_HEM_Z = 0.684 m` (leaving ~`3.0–3.6 cm` bare thigh above `SOCK_TOP_Z = 0.655 m`).
   - Use `10` broad sweeping folds (`N_ROMANTIC_FOLDS = 10`) blended with multi-harmonic breeze waves instead of uniform corrugated pleats, plus an inverted-box front center panel (`±24°`).
   - Always include a `-2.5 mm` inner lining joined cleanly via a rolled bottom hem.
-- **Deterministic Zero-Leg-Weight Skinning:**
+- **Deterministic Zero-Leg-Weight Skinning & Mandatory `_end` Virtual Tail Bone:**
   - Every vertex below `JOINT_Z_WAIST = 1.005 m` has **zero** `UpperLeg_L/R` or `LowerLeg_L/R` weight.
-  - Horizontally, blend across the 2 nearest chains of the 8 radial `cel_skirt_{F,FL,L,BL,B,BR,R,FR}` chains using a C¹ raised-cosine weight.
-  - Vertically, blend smoothly across `Hips -> _01 (0.985 m) -> _02 (0.850 m) -> _03 (0.706 m)`, clamping to `<= 4` influences per vertex normalized to `1.0`.
+  - Horizontally, blend across the 2 nearest chains of the 8 radial `cel_skirt_*` chains using a C¹ raised-cosine weight.
+  - **Mandatory Virtual `_end` Tail Bone (VRM 1.0 Physics Rule):** In `VRMC_springBone`, only bone segments `[j -> j+1]` rotate physically — the final joint in `joints[]` never rotates! Every skirt/ribbon chain **must** append a virtual `_end` / `_tip` tail bone (e.g., `8 chains × 5 joints = _01.._04 + _04_end`, segment length `9–11 cm`), and **zero** mesh vertices may carry weight on `_end` (otherwise the bottom 35–42% of the hem locks into a stiff board!).
+  - **Rest-Pose Collider Clearance Assertion (Including `hitRadius`!):** Every skirt joint must satisfy `dist(joint, collider) - collider.radius - joint.hitRadius >= +8.0 mm` in rest pose (zero frame-1 outward blast!), and high-mobility skirts should include both anatomical front/rear `UpperLeg` capsules (`r ≈ 0.072/0.070`) AND `LowerLeg` knee-calf capsules (`r ≈ 0.048`). For combat half-skirts, open the front thigh slit to `~36°–38°` for zero sprint/squat clipping.
 - **Soft Lively Skirt SpringBone Tuning (`merge_step3_vrm.py`):**
   - `_01`: `stiffness = 1.12, dragForce = 0.40, gravityPower = 0.10`
   - `_02`: `stiffness = 0.68, dragForce = 0.35, gravityPower = 0.17`
@@ -146,4 +147,10 @@ Apply the **exact same MToon 1.0 block** to `Body12_v3_Pro_Skin_MToon` AND the H
 3. **Real Three.js MToon 1.0 10-View Board (`capture_step3_board.cjs` + `compose_step3_board.py`):**
    - Row 1: `full_front (0°)`, `full_45 (40°)`, `full_side90 (90°)`, `full_back (180°)`, `macro_wuwa_bust`
    - Row 2: `macro_apron_whale`, `macro_back_bow`, `pose_walk`, `pose_wave + happy`, `pose_turn + blink_smile`
-   - Every dynamic pose settles `36` ticks of `vrm.update(1/60)` before screenshot capture so SpringBone sag, collider lift, and hair-over-bow clearance are judged honestly.
+   - Every dynamic pose settles `36` ticks of `vrm.update(1/60)` (or uses a 20-frame inertial wind-up sweep!) before screenshot capture so SpringBone sag, collider lift, and hair-over-bow clearance are judged honestly.
+4. **Universal Rig/Weight/Physics/MToon QA Gate & 6-Pose Action Stress Board (`verify_garment_rig_qa.py` + `capture_action_stress.cjs`):**
+   - Run `python couture-pipeline/scripts/verify_garment_rig_qa.py <character.vrm>` to assert:
+     * **Garment-vs-Body Weight Parity**: tight layers (socks, shorts, corset, garters, gauntlets) AND **waist belts / back armor crests (`Y ∈ [0.98, 1.10]`, where Body12 is `50–82% Spine + Hips`!)** must match Body12's native `Hips/Spine/Chest` & `Twist` curves (never hardcode `100% Hips` on high belts or back crests — they will detach on torso bend/squat!).
+     * **Bare-Shoulder Weight Centering**: for sleeveless outfits on `Body12_v3_pro.vrm`, re-calibrate shoulder/armpit weights centered on `|X| = 0.142 m` (see [`body12/v3_pro/KNOWN_ISSUES.md`](../body12/v3_pro/KNOWN_ISSUES.md)).
+     * **Multi-Slot Semantic MToon 1.0 + Additive MatCap + Mandatory `rimLightingMixFactor`**: split metal, satin leather, patent leather, sheer 35D stockings, ruby gems, and `alphaMode: "MASK"` lace into distinct MToon materials with pure-black-background additive `matcapTexture`s, and **always set `rimLightingMixFactor >= 0.20`** whenever `parametricRimColorFactor > 0.15` (omitting it defaults to `0.0` and casts an omnidirectional dirty brown fog halo around dark leather!).
+   - Run `node couture-pipeline/scripts/capture_action_stress.cjs <character.vrm>` using verified **VRM 1.0 normalized right-hand-rule axes** (`UpperLeg.rotation.x < 0` lifts thigh forward `+Z`; `LowerLeg.rotation.x > 0` bends knee backward naturally; `Spine/Hips.rotation.x > 0` leans forward) to verify bare shoulders (`-62°`), overhead wave (`+75°`), cross-body slash, sprint, forward high kick (`-72°`), and deep agile crouch (`-68°/+86°`) with zero clipping and zero broken knees.

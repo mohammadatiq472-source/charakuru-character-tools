@@ -44,9 +44,10 @@ Split garments into three mechanical tiers:
 - **Tier B — Flared Cloth & Soft Dynamics (e.g., A-line skirt, scalloped petticoat, front apron):**
   - Build as watertight quad manifolds with inner linings and rolled hems so low angles never show hollow backfaces.
   - Prefer broad, sweeping folds (e.g., `10` romantic princess-gown folds + multi-harmonic breeze waves) over uniform dense corrugation (`24+` identical knife pleats).
-  - **Hard skinning rule:** **ZERO `UpperLeg_L/R` or `LowerLeg_L/R` weights** on any flared skirt, petticoat, or apron below the waistband. Bind exclusively to `Hips` + dedicated `cel_skirt_*` SpringBone chains (e.g., `8 chains x 3 joints = 24 bones`) using deterministic C¹ raised-cosine angular blending across the 2 nearest chains (`<= 4` bone influences per vertex, normalized to `1.0`) plus pelvis and upper/lower thigh capsule colliders.
-- **Tier C — Rigid Accents & Dedicated Hero Accessories (e.g., satin back bow, clasps, sculpted tail):**
-  - Bind waist bows, clasps, and jewelry rigidly (`100%` to `Hips`/`Chest`/`UpperChest`) so hardware never stretches.
+  - **Hard skinning & physics rule:** **ZERO `UpperLeg_L/R` or `LowerLeg_L/R` weights** on any flared skirt, petticoat, or apron below the waistband. Bind exclusively to `Hips` + dedicated `cel_skirt_*` SpringBone chains that **MUST terminate in a virtual `_end` / `_tip` tail bone** (e.g., `8 chains × 5 joints = _01.._04 + _04_end`, zero mesh vertex weights on `_end`!) so the hem rotates freely instead of locking into a stiff paddle. Assert rest-pose clearance `dist - col_r - hitRadius >= +8 mm` across pelvis, front/rear `UpperLeg`, and `LowerLeg` capsules.
+- **Tier C — Rigid Hardware, Belts & Dedicated Hero Accessories (e.g., double belts, back armor crests, clasps, sculpted tail):**
+  - **Waist belts & back crests (`Y ∈ [0.98, 1.10]`)**: inherit `Body12`'s exact torso **`Hips / Spine / Chest`** weight blend (still `0` leg weight!) instead of hardcoding `100% Hips`, because `Body12` is `50–82% Spine` above `Y = 1.00 m`; hardcoding `100% Hips` detaches belts/crests during crouch/lean/twist!
+  - **Sleeveless / bare-shoulder outfits on `Body12_v3_pro.vrm`**: apply the bare-shoulder weight re-calibration documented in [`body12/v3_pro/KNOWN_ISSUES.md`](../../body12/v3_pro/KNOWN_ISSUES.md) and sync upper-arm bands/shields (`|X| ∈ [0.20, 0.34]`) to the same curve.
   - Sculpt hero organic accessories (such as a cetacean tail or wings) as a single continuous watertight manifold (e.g., Catmull-Rom stalk + Coons-patch seamless fluke) with its own SpringBone chain (`cel_whale_tail_01..tip`) and >= `25 mm` rest clearance below the lowest petticoat hem.
 
 ### Stage 4 — 8K -> 2K Supersampled Textures & 8K Banded UV Skin Bake
@@ -62,6 +63,7 @@ Check your target viewer's exact MToon 1.0 shading math (`dotNL + shadingShiftFa
 - Bright pastel-rose `shadeColorFactor` (reference: `[0.86, 0.76, 0.805]`) instead of dark mauve/grey
 - `shadingShiftFactor = +0.16`, `shadingToonyFactor = 0.74`, `giEqualizationFactor = 0.90`
 - Subtle pearl rim (`parametricRimColorFactor = [0.18, 0.16, 0.18]`, `FresnelPower = 4.2`, `Lift = 0.06`, `LightingMix = 0.35`)
+- Split garments into distinct semantic MToon 1.0 materials (gold metal, satin leather, patent leather, sheer 35D stockings, gems, and `alphaMode: "MASK"` scalloped lace) with pure-black-background additive `matcapTexture`s, and **always set `rimLightingMixFactor >= 0.20`** whenever `parametricRimColorFactor > 0.15` (omitting it defaults to `0.0` and causes an omnidirectional muddy halo around dark leather!).
 - Deduplicate embedded PNGs by SHA-256 during VRM merge and mask only strictly covered body triangles (never mask bare thighs below the skirt hem).
 
 ### Stage 6 — Conflict-Free Parallel Subagent Swarm & 3-Tier Visual QA Gates
@@ -80,4 +82,4 @@ Run **all three QA gates** before calling a stage done:
 
 1. **Gate 1 — Blender Headless Geometry & Audit Check:** run `blender -b --python-exit-code 1 -P ...` (mandatory `--python-exit-code 1` on Windows PowerShell). Verify 0 non-manifold edges on hero parts, 0 missing bone fallbacks, 0 forbidden leg weights on flared garments, and exact bone world positions (`err = 0.0 mm`).
 2. **Gate 2 — VRM Runtime Expression & Spec Audit:** verify every preset + custom expression is finite and linear (`maxLinearError = 0`), Twist `VRMC_node_constraint` entries survive, and SpringBone counts/colliders match spec.
-3. **Gate 3 — Real Three.js MToon 1.0 Multi-View Board:** capture a 10-view board (`0°`, `45°`, `90°`, `180°`, 3 detail macros, plus `walk`, `wave`, and `turn` dynamic poses after `36` frames of `vrm.update(1/60)` SpringBone settling) using [`capture_step3_board.cjs`](../../couture-pipeline/scripts/capture_step3_board.cjs) + [`compose_step3_board.py`](../../couture-pipeline/scripts/compose_step3_board.py), then **inspect the rendered JPG visually** before reporting completion.
+3. **Gate 3 — Real Three.js MToon 1.0 Multi-View Board & 6-Pose Action Stress Sheet:** capture the 10-view board (`capture_step3_board.cjs` + `compose_step3_board.py`) AND run both `python couture-pipeline/scripts/verify_garment_rig_qa.py <vrm>` and `node couture-pipeline/scripts/capture_action_stress.cjs <vrm>` (verified VRM 1.0 axes: `UpperLeg.x < 0` forward, `LowerLeg.x > 0` backward knee flex!) to verify bare shoulders (`-62°`), overhead wave (`+75°`), slash, sprint, forward high kick (`-72°`), and deep crouch (`-68°/+86°`), then **inspect every rendered JPG visually** before reporting completion.
