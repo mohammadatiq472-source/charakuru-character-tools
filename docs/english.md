@@ -50,3 +50,7 @@ The short profile limits movement near the scalp and has only been tested on syn
 ## Unified contact and wardrobe
 
 [Use a single contact stack](../contact/README.md) for garment layers, long locks and short tips. [Build a modular wardrobe](../wardrobe/README.md) with a dedicated original and pre-fitted skinned pieces. The Blender helper exports plain geometry, weights and coverage indices. The host supplies the model, fit profile, materials and rendering.
+
+## Couture procedural VRM swarm pipeline
+
+See [Couture Procedural VRM Pipeline](../couture-pipeline/README.md), [the technical playbook](../couture-pipeline/PIPELINE.md), and the plug-and-play [Agent Skill](../skills/couture-procedural-vrm/SKILL.md) for end-to-end 3-view anchored outfit production on `Body12 v3-Pro` (`8K→2K` procedural atlases & Voronoi-dilated UV skin baking, zero-leg-weight SpringBone skirts/tails, porcelain MToon 1.0 skin lockstep, and 10-view Three.js MToon QA). A verified showcase `.vrm` is attached to [Release v0.4.0](https://github.com/mohammadatiq472-source/charakuru-character-tools/releases/tag/v0.4.0).

@@ -20,6 +20,7 @@ Editable Blender hair guides, modular wardrobes and unified Three.js contact. [M
 | [裙摆碰撞与权重诊断](skirt-diagnostics/README.md) | 只读检查腿骨影响、球体和胶囊间隙、分区位移与静止轮廓 |
 | [双向软体裙与手臂轻外让（实验）](skirt-cloth/README.md) | 实验模块 v0.1：Jolt 软体代理、分材质伴生下摆联动与接触驱动手臂轻外让；尚在调优中，需宿主提供 `jolt-physics` |
 | [手部动作与检查](motion/README.md) | 双手逐指姿势、支撑脚滑动、切换瞬间骨架跳变与[角色动作验收技能](skills/character-motion-review/SKILL.md) |
+| [高定程序化 VRM 蜂群管线](couture-pipeline/README.md) | 三视图锚定 × 分域多子代理 × 8K→2K 超采贴图与 UV 皮肤烘焙 × 零腿骨泄漏 SpringBone · [技术手册](couture-pipeline/PIPELINE.md) · [AI 技能](skills/couture-procedural-vrm/SKILL.md) · [v0.4.0 展示 VRM](https://github.com/mohammadatiq472-source/charakuru-character-tools/releases/tag/v0.4.0) |
 
 ## 快速验证
 

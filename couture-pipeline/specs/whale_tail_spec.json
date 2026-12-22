@@ -1,0 +1,150 @@
+{
+  "mesh_name": "Maid_DeepSeek_Whale_Tail",
+  "spring_name": "cel_whale_tail",
+  "ground_lift_m": 0.0705,
+  "collider_group_name": "DeepSeek_MiniSkirt_Legs_Pelvis",
+  "verts": 6585,
+  "polys": 6826,
+  "joints": [
+    {
+      "name": "cel_whale_tail_01",
+      "parent": "Hips",
+      "pos_bl": [
+        -0.014537,
+        0.130993,
+        0.723788
+      ],
+      "pos_vrm_lifted": [
+        -0.014537,
+        0.794288,
+        -0.130993
+      ],
+      "node_local_translation_vrm": [
+        -0.014537,
+        -0.212704,
+        -0.181365
+      ],
+      "hitRadius": 0.036,
+      "stiffness": 0.92,
+      "gravityPower": 0.03,
+      "gravityDir": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "dragForce": 0.42
+    },
+    {
+      "name": "cel_whale_tail_02",
+      "parent": "cel_whale_tail_01",
+      "pos_bl": [
+        -0.130865,
+        0.267289,
+        0.527535
+      ],
+      "pos_vrm_lifted": [
+        -0.130865,
+        0.598035,
+        -0.267289
+      ],
+      "node_local_translation_vrm": [
+        -0.116328,
+        -0.196253,
+        -0.136296
+      ],
+      "hitRadius": 0.032,
+      "stiffness": 0.72,
+      "gravityPower": 0.04,
+      "gravityDir": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "dragForce": 0.38
+    },
+    {
+      "name": "cel_whale_tail_03",
+      "parent": "cel_whale_tail_02",
+      "pos_bl": [
+        -0.310969,
+        0.27473,
+        0.507661
+      ],
+      "pos_vrm_lifted": [
+        -0.310969,
+        0.578161,
+        -0.27473
+      ],
+      "node_local_translation_vrm": [
+        -0.180104,
+        -0.019874,
+        -0.007441
+      ],
+      "hitRadius": 0.026,
+      "stiffness": 0.56,
+      "gravityPower": 0.05,
+      "gravityDir": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "dragForce": 0.35
+    },
+    {
+      "name": "cel_whale_tail_04",
+      "parent": "cel_whale_tail_03",
+      "pos_bl": [
+        -0.393511,
+        0.19951,
+        0.567694
+      ],
+      "pos_vrm_lifted": [
+        -0.393511,
+        0.638194,
+        -0.19951
+      ],
+      "node_local_translation_vrm": [
+        -0.082542,
+        0.060033,
+        0.07522
+      ],
+      "hitRadius": 0.03,
+      "stiffness": 0.44,
+      "gravityPower": 0.05,
+      "gravityDir": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "dragForce": 0.32
+    },
+    {
+      "name": "cel_whale_tail_tip",
+      "parent": "cel_whale_tail_04",
+      "pos_bl": [
+        -0.470416,
+        0.128704,
+        0.640903
+      ],
+      "pos_vrm_lifted": [
+        -0.470416,
+        0.711403,
+        -0.128704
+      ],
+      "node_local_translation_vrm": [
+        -0.076905,
+        0.073209,
+        0.070806
+      ],
+      "hitRadius": 0.034,
+      "stiffness": 0.38,
+      "gravityPower": 0.05,
+      "gravityDir": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "dragForce": 0.3
+    }
+  ]
+}

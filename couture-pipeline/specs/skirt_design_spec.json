@@ -1,0 +1,1572 @@
+{
+  "character": "DeepSeek-Chan Couture Reference (Body12_v3_pro short-skirt maid edition)",
+  "step": "Step 3 — Pleated A-Line Mini-Skirt, Victorian Whale Apron, Lace Petticoat & VRMC_springBone Physics",
+  "source_blend": "step1_legs_heels/step1_socks_heels.blend",
+  "coordinate_system": {
+    "blender_space": "Z-up, Front=-Y, Back=+Y, Left=+X, Right=-X (unlifted, matches SOCK_TOP_Z=0.655m)",
+    "vrm_gltf_space": "Y-up, Front=+Z, Back=-Z, Left=+X, Right=-X (lifted by +ground_lift_m)",
+    "transform_bl_to_vrm": "X_vrm = X_bl, Y_vrm = Z_bl + 0.0705, Z_vrm = -Y_bl",
+    "bone_local_vector_bl_to_vrm": "dX_vrm = dX_bl, dY_vrm = dZ_bl, dZ_vrm = -dY_bl (all humanoid lower bones have identity rotation in VRM 1.0)",
+    "ground_lift_m": 0.0705
+  },
+  "key_vertical_landmarks_bl_m": {
+    "waist_ring_z": 1.02,
+    "skirt_hem_z": 0.74,
+    "skirt_length_m": 0.28,
+    "petticoat_peek_hem_z": 0.722,
+    "petticoat_peek_drop_m": 0.018,
+    "sock_top_z": 0.655,
+    "zettai_ryouiki_main_hem_to_sock_gap_m": 0.085,
+    "zettai_ryouiki_petticoat_to_sock_gap_m": 0.067
+  },
+  "measured_bones_bl": {
+    "Hips": {
+      "head_bl": [
+        0.0,
+        -0.05037,
+        0.93649
+      ],
+      "tail_bl": [
+        0.0,
+        -0.05037,
+        1.00909
+      ],
+      "head_vrm_lifted": [
+        0.0,
+        1.00699,
+        0.05037
+      ],
+      "tail_vrm_lifted": [
+        0.0,
+        1.07959,
+        0.05037
+      ],
+      "parent": null,
+      "vrm_node_index": 2
+    },
+    "Spine": {
+      "head_bl": [
+        0.0,
+        -0.05037,
+        1.00909
+      ],
+      "tail_bl": [
+        0.0,
+        -0.05387,
+        1.13509
+      ],
+      "head_vrm_lifted": [
+        0.0,
+        1.07959,
+        0.05037
+      ],
+      "tail_vrm_lifted": [
+        0.0,
+        1.20559,
+        0.05387
+      ],
+      "parent": "Hips",
+      "vrm_node_index": 13
+    },
+    "UpperLeg_L": {
+      "head_bl": [
+        0.076,
+        -0.011,
+        0.868
+      ],
+      "tail_bl": [
+        0.076,
+        -0.011,
+        0.5041
+      ],
+      "head_vrm_lifted": [
+        0.076,
+        0.9385,
+        0.011
+      ],
+      "tail_vrm_lifted": [
+        0.076,
+        0.5746,
+        0.011
+      ],
+      "parent": "Hips",
+      "vrm_node_index": 3
+    },
+    "UpperLeg_R": {
+      "head_bl": [
+        -0.076,
+        -0.011,
+        0.868
+      ],
+      "tail_bl": [
+        -0.076,
+        -0.011,
+        0.5041
+      ],
+      "head_vrm_lifted": [
+        -0.076,
+        0.9385,
+        0.011
+      ],
+      "tail_vrm_lifted": [
+        -0.076,
+        0.5746,
+        0.011
+      ],
+      "parent": "Hips",
+      "vrm_node_index": 8
+    },
+    "LowerLeg_L": {
+      "head_bl": [
+        0.076,
+        -0.011,
+        0.5041
+      ],
+      "tail_bl": [
+        0.07431,
+        0.0114,
+        0.06506
+      ],
+      "head_vrm_lifted": [
+        0.076,
+        0.5746,
+        0.011
+      ],
+      "tail_vrm_lifted": [
+        0.07431,
+        0.13556,
+        -0.0114
+      ],
+      "parent": "UpperLeg_L",
+      "vrm_node_index": 4
+    },
+    "LowerLeg_R": {
+      "head_bl": [
+        -0.076,
+        -0.011,
+        0.5041
+      ],
+      "tail_bl": [
+        -0.07431,
+        0.0114,
+        0.06506
+      ],
+      "head_vrm_lifted": [
+        -0.076,
+        0.5746,
+        0.011
+      ],
+      "tail_vrm_lifted": [
+        -0.07431,
+        0.13556,
+        -0.0114
+      ],
+      "parent": "UpperLeg_R",
+      "vrm_node_index": 9
+    }
+  },
+  "measured_body12_slices_bl": [
+    {
+      "z": 1.04,
+      "x_min": -0.10912,
+      "x_max": 0.10912,
+      "y_min": -0.1264,
+      "y_max": 0.01646,
+      "cx": 0.0,
+      "cy": -0.05497,
+      "rx": 0.10912,
+      "ry": 0.07143
+    },
+    {
+      "z": 1.02,
+      "x_min": -0.11841,
+      "x_max": 0.11841,
+      "y_min": -0.12566,
+      "y_max": 0.02582,
+      "cx": 0.0,
+      "cy": -0.04992,
+      "rx": 0.11841,
+      "ry": 0.07574,
+      "role": "waist_ring_corset_seam"
+    },
+    {
+      "z": 1.0,
+      "x_min": -0.12758,
+      "x_max": 0.12758,
+      "y_min": -0.12634,
+      "y_max": 0.036,
+      "cx": 0.0,
+      "cy": -0.04517,
+      "rx": 0.12758,
+      "ry": 0.08117
+    },
+    {
+      "z": 0.96,
+      "x_min": -0.14159,
+      "x_max": 0.14159,
+      "y_min": -0.11733,
+      "y_max": 0.06366,
+      "cx": 0.0,
+      "cy": -0.02684,
+      "rx": 0.14159,
+      "ry": 0.09049
+    },
+    {
+      "z": 0.92,
+      "x_min": -0.15363,
+      "x_max": 0.15363,
+      "y_min": -0.10261,
+      "y_max": 0.09264,
+      "cx": 0.0,
+      "cy": -0.00498,
+      "rx": 0.15363,
+      "ry": 0.09762
+    },
+    {
+      "z": 0.88,
+      "x_min": -0.16651,
+      "x_max": 0.16651,
+      "y_min": -0.10082,
+      "y_max": 0.1098,
+      "cx": 0.0,
+      "cy": 0.00449,
+      "rx": 0.16651,
+      "ry": 0.10531
+    },
+    {
+      "z": 0.84,
+      "x_min": -0.17738,
+      "x_max": 0.17738,
+      "y_min": -0.11134,
+      "y_max": 0.11266,
+      "cx": 0.0,
+      "cy": 0.00066,
+      "rx": 0.17738,
+      "ry": 0.112,
+      "role": "glute_peak"
+    },
+    {
+      "z": 0.8,
+      "x_min": -0.18465,
+      "x_max": 0.18465,
+      "y_min": -0.11748,
+      "y_max": 0.09515,
+      "cx": 0.0,
+      "cy": -0.01117,
+      "rx": 0.18465,
+      "ry": 0.10631
+    },
+    {
+      "z": 0.76,
+      "x_min": -0.18487,
+      "x_max": 0.18487,
+      "y_min": -0.11918,
+      "y_max": 0.08672,
+      "cx": 0.0,
+      "cy": -0.01623,
+      "rx": 0.18487,
+      "ry": 0.10295,
+      "role": "outer_thigh_max_width"
+    },
+    {
+      "z": 0.74,
+      "x_min": -0.18196,
+      "x_max": 0.18196,
+      "y_min": -0.11932,
+      "y_max": 0.08402,
+      "cx": 0.0,
+      "cy": -0.01765,
+      "rx": 0.18196,
+      "ry": 0.10167,
+      "role": "target_miniskirt_hem"
+    },
+    {
+      "z": 0.72,
+      "x_min": -0.17771,
+      "x_max": 0.17771,
+      "y_min": -0.11844,
+      "y_max": 0.07997,
+      "cx": 0.0,
+      "cy": -0.01924,
+      "rx": 0.17771,
+      "ry": 0.09921
+    },
+    {
+      "z": 0.68,
+      "x_min": -0.16553,
+      "x_max": 0.16553,
+      "y_min": -0.11336,
+      "y_max": 0.06854,
+      "cx": 0.0,
+      "cy": -0.02241,
+      "rx": 0.16553,
+      "ry": 0.09095
+    },
+    {
+      "z": 0.655,
+      "x_min": -0.15609,
+      "x_max": 0.15609,
+      "y_min": -0.10806,
+      "y_max": 0.06048,
+      "cx": 0.0,
+      "cy": -0.02379,
+      "rx": 0.15609,
+      "ry": 0.08427,
+      "role": "step1_sock_top_z"
+    }
+  ],
+  "measured_left_thigh_slices_bl": [
+    {
+      "z": 0.86,
+      "cx": 0.0873,
+      "cy": 0.0032,
+      "rx": 0.0848,
+      "ry": 0.1098
+    },
+    {
+      "z": 0.82,
+      "cx": 0.092,
+      "cy": -0.0039,
+      "rx": 0.0895,
+      "ry": 0.1112
+    },
+    {
+      "z": 0.78,
+      "cx": 0.0943,
+      "cy": -0.0163,
+      "rx": 0.0916,
+      "ry": 0.1024
+    },
+    {
+      "z": 0.74,
+      "cx": 0.093,
+      "cy": -0.0176,
+      "rx": 0.089,
+      "ry": 0.1017
+    },
+    {
+      "z": 0.7,
+      "cx": 0.0888,
+      "cy": -0.0208,
+      "rx": 0.0834,
+      "ry": 0.0956
+    },
+    {
+      "z": 0.66,
+      "cx": 0.084,
+      "cy": -0.0236,
+      "rx": 0.074,
+      "ry": 0.0856
+    },
+    {
+      "z": 0.62,
+      "cx": 0.0778,
+      "cy": -0.024,
+      "rx": 0.0643,
+      "ry": 0.0753
+    },
+    {
+      "z": 0.58,
+      "cx": 0.0722,
+      "cy": -0.0225,
+      "rx": 0.0557,
+      "ry": 0.0651
+    },
+    {
+      "z": 0.54,
+      "cx": 0.0691,
+      "cy": -0.017,
+      "rx": 0.05,
+      "ry": 0.0577
+    },
+    {
+      "z": 0.5,
+      "cx": 0.0719,
+      "cy": -0.0088,
+      "rx": 0.0475,
+      "ry": 0.0558
+    }
+  ],
+  "skirt_envelope_profile_bl": [
+    {
+      "name": "waist_ring",
+      "z": 1.02,
+      "cy": -0.0499,
+      "rx": 0.128,
+      "ry": 0.086,
+      "note": "Seamless with Step 2 corset hem (+9.6mm/+10.3mm over body)"
+    },
+    {
+      "name": "spring_j01_ring",
+      "z": 0.985,
+      "cy": -0.036,
+      "rx": 0.165,
+      "ry": 0.128,
+      "note": "SpringBone root pivot level (3.5cm below pinned waistband)"
+    },
+    {
+      "name": "hip_flare_ring",
+      "z": 0.92,
+      "cy": -0.02,
+      "rx": 0.212,
+      "ry": 0.168,
+      "note": "Smooth Victorian pleated bell flare over upper hips"
+    },
+    {
+      "name": "spring_j02_ring",
+      "z": 0.865,
+      "cy": -0.012,
+      "rx": 0.248,
+      "ry": 0.2,
+      "note": "SpringBone mid-joint level (generous clearance over glutes/pelvis)"
+    },
+    {
+      "name": "thigh_mid_ring",
+      "z": 0.8,
+      "cy": -0.014,
+      "rx": 0.278,
+      "ry": 0.228,
+      "note": "Clear of outer thigh peak (body rx=0.185 -> +9.3cm lateral flare)"
+    },
+    {
+      "name": "skirt_hem_ring",
+      "z": 0.74,
+      "cy": -0.016,
+      "rx": 0.305,
+      "ry": 0.255,
+      "note": "Main navy + champagne-gold baroque hem (8.5cm above SOCK_TOP_Z=0.655m)"
+    },
+    {
+      "name": "petticoat_hem",
+      "z": 0.722,
+      "cy": -0.016,
+      "rx": 0.286,
+      "ry": 0.238,
+      "note": "Inner snow-white Venetian scalloped lace petticoat peek (+1.8cm below navy hem)"
+    }
+  ],
+  "textures_uv_contract": {
+    "skirt_navy_gold_2k": {
+      "path": "step3_skirt_final/textures/skirt_navy_gold_2k.png",
+      "resolution": [
+        2048,
+        1024
+      ],
+      "supersampled_from": [
+        8192,
+        4096
+      ],
+      "zones": {
+        "main_navy_pleats": {
+          "u": [
+            0.0,
+            0.75
+          ],
+          "hem_gold_filigree_yv": [
+            0.76,
+            0.99
+          ],
+          "base_rgb_approx": [
+            21,
+            29,
+            64
+          ]
+        },
+        "royal_sapphire_center_box_pleat": {
+          "u": [
+            0.75,
+            0.9
+          ],
+          "hem_gold_filigree_yv": [
+            0.76,
+            0.99
+          ],
+          "pinstripes": 10
+        },
+        "white_venetian_lace_petticoat": {
+          "u": [
+            0.9,
+            1.0
+          ],
+          "lace_yv": [
+            0.55,
+            1.0
+          ]
+        }
+      }
+    },
+    "apron_whale_lace_2k": {
+      "path": "step3_skirt_final/textures/apron_whale_lace_2k.png",
+      "resolution": [
+        2048,
+        1024
+      ],
+      "supersampled_from": [
+        8192,
+        4096
+      ],
+      "zones": {
+        "snow_white_apron_body": {
+          "u": [
+            0.0,
+            0.6
+          ],
+          "whale_emblem_u": [
+            0.22,
+            0.44
+          ],
+          "whale_emblem_yv": [
+            0.58,
+            0.82
+          ]
+        },
+        "venetian_scalloped_lace_ruffle": {
+          "u": [
+            0.6,
+            0.85
+          ],
+          "outer_scallop_edge_yv": 1.0
+        },
+        "pearl_satin_back_bow_ribbon": {
+          "u": [
+            0.85,
+            1.0
+          ],
+          "gold_edge_thread_yv": [
+            [
+              0.034,
+              0.058
+            ],
+            [
+              0.942,
+              0.966
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "vrmc_springbone_spec": {
+    "collider_group_name": "DeepSeek_MiniSkirt_Legs_Pelvis",
+    "colliders": [
+      {
+        "name": "pelvis_upper_core",
+        "bone": "Hips",
+        "vrm_node": 2,
+        "p0_bl": [
+          -0.048,
+          -0.032,
+          0.935
+        ],
+        "p1_bl": [
+          0.048,
+          -0.032,
+          0.935
+        ],
+        "radius": 0.074,
+        "purpose": "Supports upper skirt around hip crest (Z~0.935) without touching _01 root ring at Z=0.985",
+        "vrm_shape": {
+          "capsule": {
+            "offset": [
+              -0.048,
+              -0.00149,
+              -0.01837
+            ],
+            "tail": [
+              0.048,
+              -0.00149,
+              -0.01837
+            ],
+            "radius": 0.074
+          }
+        }
+      },
+      {
+        "name": "pelvis_glute_core",
+        "bone": "Hips",
+        "vrm_node": 2,
+        "p0_bl": [
+          -0.068,
+          -0.002,
+          0.858
+        ],
+        "p1_bl": [
+          0.068,
+          -0.002,
+          0.858
+        ],
+        "radius": 0.112,
+        "purpose": "Encloses buttocks peak (+0.1127m) & lateral pelvis so rear/side skirt never clips pelvis",
+        "vrm_shape": {
+          "capsule": {
+            "offset": [
+              -0.068,
+              -0.07849,
+              -0.04837
+            ],
+            "tail": [
+              0.068,
+              -0.07849,
+              -0.04837
+            ],
+            "radius": 0.112
+          }
+        }
+      },
+      {
+        "name": "thigh_upper_L",
+        "bone": "UpperLeg_L",
+        "vrm_node": 3,
+        "p0_bl": [
+          0.09,
+          -0.012,
+          0.82
+        ],
+        "p1_bl": [
+          0.088,
+          -0.02,
+          0.715
+        ],
+        "radius": 0.098,
+        "purpose": "Encloses upper-to-mid Left thigh (body r~0.090..0.102m) — lifts mini-skirt cleanly on walking & sitting",
+        "vrm_shape": {
+          "capsule": {
+            "offset": [
+              0.014,
+              -0.048,
+              0.001
+            ],
+            "tail": [
+              0.012,
+              -0.153,
+              0.009
+            ],
+            "radius": 0.098
+          }
+        }
+      },
+      {
+        "name": "thigh_lower_L",
+        "bone": "UpperLeg_L",
+        "vrm_node": 3,
+        "p0_bl": [
+          0.084,
+          -0.022,
+          0.7
+        ],
+        "p1_bl": [
+          0.072,
+          -0.016,
+          0.56
+        ],
+        "radius": 0.078,
+        "purpose": "Encloses lower Left thigh above knee & sock cuff — prevents front hem clipping during 90-deg seated pose",
+        "vrm_shape": {
+          "capsule": {
+            "offset": [
+              0.008,
+              -0.168,
+              0.011
+            ],
+            "tail": [
+              -0.004,
+              -0.308,
+              0.005
+            ],
+            "radius": 0.078
+          }
+        }
+      },
+      {
+        "name": "thigh_upper_R",
+        "bone": "UpperLeg_R",
+        "vrm_node": 8,
+        "p0_bl": [
+          -0.09,
+          -0.012,
+          0.82
+        ],
+        "p1_bl": [
+          -0.088,
+          -0.02,
+          0.715
+        ],
+        "radius": 0.098,
+        "purpose": "Encloses upper-to-mid Right thigh (symmetric mirror of thigh_upper_L)",
+        "vrm_shape": {
+          "capsule": {
+            "offset": [
+              -0.014,
+              -0.048,
+              0.001
+            ],
+            "tail": [
+              -0.012,
+              -0.153,
+              0.009
+            ],
+            "radius": 0.098
+          }
+        }
+      },
+      {
+        "name": "thigh_lower_R",
+        "bone": "UpperLeg_R",
+        "vrm_node": 8,
+        "p0_bl": [
+          -0.084,
+          -0.022,
+          0.7
+        ],
+        "p1_bl": [
+          -0.072,
+          -0.016,
+          0.56
+        ],
+        "radius": 0.078,
+        "purpose": "Encloses lower Right thigh above knee & sock cuff (symmetric mirror of thigh_lower_L)",
+        "vrm_shape": {
+          "capsule": {
+            "offset": [
+              -0.008,
+              -0.168,
+              0.011
+            ],
+            "tail": [
+              0.004,
+              -0.308,
+              0.005
+            ],
+            "radius": 0.078
+          }
+        }
+      }
+    ],
+    "chains": [
+      {
+        "name": "cel_skirt_F",
+        "direction": "F",
+        "parent_bone": "Hips",
+        "parent_vrm_node": 2,
+        "apron_stiffened": true,
+        "colliderGroup": "DeepSeek_MiniSkirt_Legs_Pelvis",
+        "joints": [
+          {
+            "name": "cel_skirt_F_01",
+            "pos_bl": [
+              0.0,
+              -0.164,
+              0.985
+            ],
+            "pos_vrm_lifted": [
+              0.0,
+              1.0555,
+              0.164
+            ],
+            "node_local_translation_vrm": [
+              0.0,
+              0.04851,
+              0.11363
+            ],
+            "stiffness": 1.8,
+            "dragForce": 0.58,
+            "gravityPower": 0.08,
+            "gravityDir": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "hitRadius": 0.014,
+            "rest_min_clearance_m": 0.05315,
+            "nearest_collider_at_rest": "pelvis_upper_core"
+          },
+          {
+            "name": "cel_skirt_F_02",
+            "pos_bl": [
+              0.0,
+              -0.212,
+              0.865
+            ],
+            "pos_vrm_lifted": [
+              0.0,
+              0.9355,
+              0.212
+            ],
+            "node_local_translation_vrm": [
+              0.0,
+              -0.12,
+              0.048
+            ],
+            "stiffness": 1.4,
+            "dragForce": 0.52,
+            "gravityPower": 0.14,
+            "gravityDir": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "hitRadius": 0.026,
+            "rest_min_clearance_m": 0.07212,
+            "nearest_collider_at_rest": "pelvis_glute_core"
+          },
+          {
+            "name": "cel_skirt_F_03",
+            "pos_bl": [
+              0.0,
+              -0.271,
+              0.74
+            ],
+            "pos_vrm_lifted": [
+              0.0,
+              0.8105,
+              0.271
+            ],
+            "node_local_translation_vrm": [
+              0.0,
+              -0.125,
+              0.059
+            ],
+            "stiffness": 1.1,
+            "dragForce": 0.48,
+            "gravityPower": 0.16,
+            "gravityDir": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "hitRadius": 0.028,
+            "rest_min_clearance_m": 0.14112,
+            "nearest_collider_at_rest": "thigh_upper_L"
+          }
+        ]
+      },
+      {
+        "name": "cel_skirt_FL",
+        "direction": "FL",
+        "parent_bone": "Hips",
+        "parent_vrm_node": 2,
+        "apron_stiffened": true,
+        "colliderGroup": "DeepSeek_MiniSkirt_Legs_Pelvis",
+        "joints": [
+          {
+            "name": "cel_skirt_FL_01",
+            "pos_bl": [
+              0.11667,
+              -0.12651,
+              0.985
+            ],
+            "pos_vrm_lifted": [
+              0.11667,
+              1.0555,
+              0.12651
+            ],
+            "node_local_translation_vrm": [
+              0.11667,
+              0.04851,
+              0.07614
+            ],
+            "stiffness": 1.8,
+            "dragForce": 0.58,
+            "gravityPower": 0.08,
+            "gravityDir": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "hitRadius": 0.014,
+            "rest_min_clearance_m": 0.03907,
+            "nearest_collider_at_rest": "pelvis_upper_core"
+          },
+          {
+            "name": "cel_skirt_FL_02",
+            "pos_bl": [
+              0.17536,
+              -0.15342,
+              0.865
+            ],
+            "pos_vrm_lifted": [
+              0.17536,
+              0.9355,
+              0.15342
+            ],
+            "node_local_translation_vrm": [
+              0.05869,
+              -0.12,
+              0.02691
+            ],
+            "stiffness": 1.4,
+            "dragForce": 0.52,
+            "gravityPower": 0.14,
+            "gravityDir": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "hitRadius": 0.026,
+            "rest_min_clearance_m": 0.0472,
+            "nearest_collider_at_rest": "thigh_upper_L"
+          },
+          {
+            "name": "cel_skirt_FL_03",
+            "pos_bl": [
+              0.21567,
+              -0.19631,
+              0.74
+            ],
+            "pos_vrm_lifted": [
+              0.21567,
+              0.8105,
+              0.19631
+            ],
+            "node_local_translation_vrm": [
+              0.04031,
+              -0.125,
+              0.04289
+            ],
+            "stiffness": 1.1,
+            "dragForce": 0.48,
+            "gravityPower": 0.16,
+            "gravityDir": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "hitRadius": 0.028,
+            "rest_min_clearance_m": 0.09267,
+            "nearest_collider_at_rest": "thigh_upper_L"
+          }
+        ]
+      },
+      {
+        "name": "cel_skirt_L",
+        "direction": "L",
+        "parent_bone": "Hips",
+        "parent_vrm_node": 2,
+        "apron_stiffened": false,
+        "colliderGroup": "DeepSeek_MiniSkirt_Legs_Pelvis",
+        "joints": [
+          {
+            "name": "cel_skirt_L_01",
+            "pos_bl": [
+              0.165,
+              -0.036,
+              0.985
+            ],
+            "pos_vrm_lifted": [
+              0.165,
+              1.0555,
+              0.036
+            ],
+            "node_local_translation_vrm": [
+              0.165,
+              0.04851,
+              -0.01437
+            ],
+            "stiffness": 1.65,
+            "dragForce": 0.58,
+            "gravityPower": 0.08,
+            "gravityDir": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "hitRadius": 0.014,
+            "rest_min_clearance_m": 0.03738,
+            "nearest_collider_at_rest": "pelvis_glute_core"
+          },
+          {
+            "name": "cel_skirt_L_02",
+            "pos_bl": [
+              0.248,
+              -0.012,
+              0.865
+            ],
+            "pos_vrm_lifted": [
+              0.248,
+              0.9355,
+              0.012
+            ],
+            "node_local_translation_vrm": [
+              0.083,
+              -0.12,
+              -0.024
+            ],
+            "stiffness": 1.25,
+            "dragForce": 0.52,
+            "gravityPower": 0.14,
+            "gravityDir": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "hitRadius": 0.026,
+            "rest_min_clearance_m": 0.04028,
+            "nearest_collider_at_rest": "thigh_upper_L"
+          },
+          {
+            "name": "cel_skirt_L_03",
+            "pos_bl": [
+              0.305,
+              -0.016,
+              0.74
+            ],
+            "pos_vrm_lifted": [
+              0.305,
+              0.8105,
+              0.016
+            ],
+            "node_local_translation_vrm": [
+              0.057,
+              -0.125,
+              0.004
+            ],
+            "stiffness": 0.95,
+            "dragForce": 0.48,
+            "gravityPower": 0.16,
+            "gravityDir": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "hitRadius": 0.028,
+            "rest_min_clearance_m": 0.09049,
+            "nearest_collider_at_rest": "thigh_upper_L"
+          }
+        ]
+      },
+      {
+        "name": "cel_skirt_BL",
+        "direction": "BL",
+        "parent_bone": "Hips",
+        "parent_vrm_node": 2,
+        "apron_stiffened": false,
+        "colliderGroup": "DeepSeek_MiniSkirt_Legs_Pelvis",
+        "joints": [
+          {
+            "name": "cel_skirt_BL_01",
+            "pos_bl": [
+              0.11667,
+              0.05451,
+              0.985
+            ],
+            "pos_vrm_lifted": [
+              0.11667,
+              1.0555,
+              -0.05451
+            ],
+            "node_local_translation_vrm": [
+              0.11667,
+              0.04851,
+              -0.10488
+            ],
+            "stiffness": 1.65,
+            "dragForce": 0.58,
+            "gravityPower": 0.08,
+            "gravityDir": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "hitRadius": 0.014,
+            "rest_min_clearance_m": 0.02128,
+            "nearest_collider_at_rest": "pelvis_glute_core"
+          },
+          {
+            "name": "cel_skirt_BL_02",
+            "pos_bl": [
+              0.17536,
+              0.12942,
+              0.865
+            ],
+            "pos_vrm_lifted": [
+              0.17536,
+              0.9355,
+              -0.12942
+            ],
+            "node_local_translation_vrm": [
+              0.05869,
+              -0.12,
+              -0.07491
+            ],
+            "stiffness": 1.25,
+            "dragForce": 0.52,
+            "gravityPower": 0.14,
+            "gravityDir": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "hitRadius": 0.026,
+            "rest_min_clearance_m": 0.03184,
+            "nearest_collider_at_rest": "pelvis_glute_core"
+          },
+          {
+            "name": "cel_skirt_BL_03",
+            "pos_bl": [
+              0.21567,
+              0.16431,
+              0.74
+            ],
+            "pos_vrm_lifted": [
+              0.21567,
+              0.8105,
+              -0.16431
+            ],
+            "node_local_translation_vrm": [
+              0.04031,
+              -0.125,
+              -0.03489
+            ],
+            "stiffness": 0.95,
+            "dragForce": 0.48,
+            "gravityPower": 0.16,
+            "gravityDir": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "hitRadius": 0.028,
+            "rest_min_clearance_m": 0.09578,
+            "nearest_collider_at_rest": "thigh_upper_L"
+          }
+        ]
+      },
+      {
+        "name": "cel_skirt_B",
+        "direction": "B",
+        "parent_bone": "Hips",
+        "parent_vrm_node": 2,
+        "apron_stiffened": false,
+        "colliderGroup": "DeepSeek_MiniSkirt_Legs_Pelvis",
+        "joints": [
+          {
+            "name": "cel_skirt_B_01",
+            "pos_bl": [
+              0.0,
+              0.092,
+              0.985
+            ],
+            "pos_vrm_lifted": [
+              0.0,
+              1.0555,
+              -0.092
+            ],
+            "node_local_translation_vrm": [
+              0.0,
+              0.04851,
+              -0.14237
+            ],
+            "stiffness": 1.65,
+            "dragForce": 0.58,
+            "gravityPower": 0.08,
+            "gravityDir": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "hitRadius": 0.014,
+            "rest_min_clearance_m": 0.032,
+            "nearest_collider_at_rest": "pelvis_glute_core"
+          },
+          {
+            "name": "cel_skirt_B_02",
+            "pos_bl": [
+              0.0,
+              0.188,
+              0.865
+            ],
+            "pos_vrm_lifted": [
+              0.0,
+              0.9355,
+              -0.188
+            ],
+            "node_local_translation_vrm": [
+              0.0,
+              -0.12,
+              -0.096
+            ],
+            "stiffness": 1.25,
+            "dragForce": 0.52,
+            "gravityPower": 0.14,
+            "gravityDir": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "hitRadius": 0.026,
+            "rest_min_clearance_m": 0.05213,
+            "nearest_collider_at_rest": "pelvis_glute_core"
+          },
+          {
+            "name": "cel_skirt_B_03",
+            "pos_bl": [
+              0.0,
+              0.239,
+              0.74
+            ],
+            "pos_vrm_lifted": [
+              0.0,
+              0.8105,
+              -0.239
+            ],
+            "node_local_translation_vrm": [
+              0.0,
+              -0.125,
+              -0.051
+            ],
+            "stiffness": 0.95,
+            "dragForce": 0.48,
+            "gravityPower": 0.16,
+            "gravityDir": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "hitRadius": 0.028,
+            "rest_min_clearance_m": 0.12834,
+            "nearest_collider_at_rest": "pelvis_glute_core"
+          }
+        ]
+      },
+      {
+        "name": "cel_skirt_BR",
+        "direction": "BR",
+        "parent_bone": "Hips",
+        "parent_vrm_node": 2,
+        "apron_stiffened": false,
+        "colliderGroup": "DeepSeek_MiniSkirt_Legs_Pelvis",
+        "joints": [
+          {
+            "name": "cel_skirt_BR_01",
+            "pos_bl": [
+              -0.11667,
+              0.05451,
+              0.985
+            ],
+            "pos_vrm_lifted": [
+              -0.11667,
+              1.0555,
+              -0.05451
+            ],
+            "node_local_translation_vrm": [
+              -0.11667,
+              0.04851,
+              -0.10488
+            ],
+            "stiffness": 1.65,
+            "dragForce": 0.58,
+            "gravityPower": 0.08,
+            "gravityDir": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "hitRadius": 0.014,
+            "rest_min_clearance_m": 0.02128,
+            "nearest_collider_at_rest": "pelvis_glute_core"
+          },
+          {
+            "name": "cel_skirt_BR_02",
+            "pos_bl": [
+              -0.17536,
+              0.12942,
+              0.865
+            ],
+            "pos_vrm_lifted": [
+              -0.17536,
+              0.9355,
+              -0.12942
+            ],
+            "node_local_translation_vrm": [
+              -0.05869,
+              -0.12,
+              -0.07491
+            ],
+            "stiffness": 1.25,
+            "dragForce": 0.52,
+            "gravityPower": 0.14,
+            "gravityDir": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "hitRadius": 0.026,
+            "rest_min_clearance_m": 0.03184,
+            "nearest_collider_at_rest": "pelvis_glute_core"
+          },
+          {
+            "name": "cel_skirt_BR_03",
+            "pos_bl": [
+              -0.21567,
+              0.16431,
+              0.74
+            ],
+            "pos_vrm_lifted": [
+              -0.21567,
+              0.8105,
+              -0.16431
+            ],
+            "node_local_translation_vrm": [
+              -0.04031,
+              -0.125,
+              -0.03489
+            ],
+            "stiffness": 0.95,
+            "dragForce": 0.48,
+            "gravityPower": 0.16,
+            "gravityDir": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "hitRadius": 0.028,
+            "rest_min_clearance_m": 0.09578,
+            "nearest_collider_at_rest": "thigh_upper_R"
+          }
+        ]
+      },
+      {
+        "name": "cel_skirt_R",
+        "direction": "R",
+        "parent_bone": "Hips",
+        "parent_vrm_node": 2,
+        "apron_stiffened": false,
+        "colliderGroup": "DeepSeek_MiniSkirt_Legs_Pelvis",
+        "joints": [
+          {
+            "name": "cel_skirt_R_01",
+            "pos_bl": [
+              -0.165,
+              -0.036,
+              0.985
+            ],
+            "pos_vrm_lifted": [
+              -0.165,
+              1.0555,
+              0.036
+            ],
+            "node_local_translation_vrm": [
+              -0.165,
+              0.04851,
+              -0.01437
+            ],
+            "stiffness": 1.65,
+            "dragForce": 0.58,
+            "gravityPower": 0.08,
+            "gravityDir": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "hitRadius": 0.014,
+            "rest_min_clearance_m": 0.03738,
+            "nearest_collider_at_rest": "pelvis_glute_core"
+          },
+          {
+            "name": "cel_skirt_R_02",
+            "pos_bl": [
+              -0.248,
+              -0.012,
+              0.865
+            ],
+            "pos_vrm_lifted": [
+              -0.248,
+              0.9355,
+              0.012
+            ],
+            "node_local_translation_vrm": [
+              -0.083,
+              -0.12,
+              -0.024
+            ],
+            "stiffness": 1.25,
+            "dragForce": 0.52,
+            "gravityPower": 0.14,
+            "gravityDir": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "hitRadius": 0.026,
+            "rest_min_clearance_m": 0.04028,
+            "nearest_collider_at_rest": "thigh_upper_R"
+          },
+          {
+            "name": "cel_skirt_R_03",
+            "pos_bl": [
+              -0.305,
+              -0.016,
+              0.74
+            ],
+            "pos_vrm_lifted": [
+              -0.305,
+              0.8105,
+              0.016
+            ],
+            "node_local_translation_vrm": [
+              -0.057,
+              -0.125,
+              0.004
+            ],
+            "stiffness": 0.95,
+            "dragForce": 0.48,
+            "gravityPower": 0.16,
+            "gravityDir": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "hitRadius": 0.028,
+            "rest_min_clearance_m": 0.09049,
+            "nearest_collider_at_rest": "thigh_upper_R"
+          }
+        ]
+      },
+      {
+        "name": "cel_skirt_FR",
+        "direction": "FR",
+        "parent_bone": "Hips",
+        "parent_vrm_node": 2,
+        "apron_stiffened": true,
+        "colliderGroup": "DeepSeek_MiniSkirt_Legs_Pelvis",
+        "joints": [
+          {
+            "name": "cel_skirt_FR_01",
+            "pos_bl": [
+              -0.11667,
+              -0.12651,
+              0.985
+            ],
+            "pos_vrm_lifted": [
+              -0.11667,
+              1.0555,
+              0.12651
+            ],
+            "node_local_translation_vrm": [
+              -0.11667,
+              0.04851,
+              0.07614
+            ],
+            "stiffness": 1.8,
+            "dragForce": 0.58,
+            "gravityPower": 0.08,
+            "gravityDir": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "hitRadius": 0.014,
+            "rest_min_clearance_m": 0.03907,
+            "nearest_collider_at_rest": "pelvis_upper_core"
+          },
+          {
+            "name": "cel_skirt_FR_02",
+            "pos_bl": [
+              -0.17536,
+              -0.15342,
+              0.865
+            ],
+            "pos_vrm_lifted": [
+              -0.17536,
+              0.9355,
+              0.15342
+            ],
+            "node_local_translation_vrm": [
+              -0.05869,
+              -0.12,
+              0.02691
+            ],
+            "stiffness": 1.4,
+            "dragForce": 0.52,
+            "gravityPower": 0.14,
+            "gravityDir": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "hitRadius": 0.026,
+            "rest_min_clearance_m": 0.0472,
+            "nearest_collider_at_rest": "thigh_upper_R"
+          },
+          {
+            "name": "cel_skirt_FR_03",
+            "pos_bl": [
+              -0.21567,
+              -0.19631,
+              0.74
+            ],
+            "pos_vrm_lifted": [
+              -0.21567,
+              0.8105,
+              0.19631
+            ],
+            "node_local_translation_vrm": [
+              -0.04031,
+              -0.125,
+              0.04289
+            ],
+            "stiffness": 1.1,
+            "dragForce": 0.48,
+            "gravityPower": 0.16,
+            "gravityDir": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "hitRadius": 0.028,
+            "rest_min_clearance_m": 0.09267,
+            "nearest_collider_at_rest": "thigh_upper_R"
+          }
+        ]
+      }
+    ],
+    "skinning_guidelines": {
+      "waistband_rigid_z_range_bl": [
+        0.995,
+        1.02
+      ],
+      "waistband_weights": "100% Hips (blending smoothly into Spine above Z=1.015m to match Step 2 corset hem)",
+      "skirt_and_apron_skirt_weights": "Smooth azimuthal Gaussian blend across the 8 cel_skirt_{dir} chains (sigma ~ 32 deg), linearly transitioning vertically from Hips (Z=1.005) -> _01 (Z=0.985) -> _02 (Z=0.865) -> _03 (Z=0.740..0.722)",
+      "back_waist_bow_weights": "100% Hips (with optional subtle tail ribbon sway on cel_skirt_B_01/02 <= 25%)"
+    },
+    "physics_verification": {
+      "min_rest_clearance_all_joints_m": 0.02128,
+      "min_rest_clearance_all_joints_pair": [
+        "cel_skirt_BL_01",
+        "pelvis_glute_core"
+      ],
+      "min_rest_clearance_dynamic_joints_m": 0.03184,
+      "min_rest_clearance_dynamic_joints_pair": [
+        "cel_skirt_BL_02",
+        "pelvis_glute_core"
+      ],
+      "rest_pose_pop_free": true,
+      "dynamic_pose_mid_and_hem_engagement_signed_m": {
+        "walk_stride_35deg": {
+          "cel_skirt_F_02": 0.0555,
+          "cel_skirt_F_03": 0.0468,
+          "cel_skirt_FL_02": 0.0164,
+          "cel_skirt_FL_03": 0.0305,
+          "cel_skirt_L_02": 0.0403,
+          "cel_skirt_L_03": 0.1025
+        },
+        "high_step_60deg": {
+          "cel_skirt_F_02": 0.0031,
+          "cel_skirt_F_03": -0.0314,
+          "cel_skirt_FL_02": -0.0175,
+          "cel_skirt_FL_03": 0.0228,
+          "cel_skirt_L_02": 0.0405,
+          "cel_skirt_L_03": 0.1159
+        },
+        "seated_85deg": {
+          "cel_skirt_F_02": -0.0238,
+          "cel_skirt_F_03": 0.028,
+          "cel_skirt_FL_02": -0.0369,
+          "cel_skirt_FL_03": 0.0546,
+          "cel_skirt_L_02": 0.0408,
+          "cel_skirt_L_03": 0.1263
+        }
+      }
+    }
+  }
+}
