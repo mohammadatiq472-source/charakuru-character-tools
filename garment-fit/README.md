@@ -21,7 +21,7 @@ blender -b --factory-startup --disable-autoexec source.blend --python-exit-code 
 
 | 配置 | 含义 |
 | --- | --- |
-| group / source | 衣片目标组、身体来源组。星号表示全部，source 默认全部。身体靠近手臂、双腿或衣领时务必限制来源 |
+| group / source | 衣片目标组、身体来源组。星号表示全部，source 默认全部。身体靠近手臂、双腿或衣领时务必限制来源；**来源组名严禁与变形骨骼重名**（请加 `Src_` 前缀，如 `Src_UpperArm_L`、`Src_Foot_R`，否则会覆盖身体同名骨骼权重） |
 | protect | 永远跳过的衣物顶点组列表。扣除保护区后各目标组须非空且互不重叠 |
 | bones | 可选的变形骨白名单。未指定时使用所有变形骨。目标区旧变形权重被替换，非变形组保留 |
 | max_distance_mm | 必填。离来源表面太远或没有合法权重时，整次应用停止 |
