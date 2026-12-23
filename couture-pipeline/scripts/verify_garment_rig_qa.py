@@ -163,8 +163,22 @@ def audit_vrm(vrm_path: Path) -> dict:
             if label == "ring1_0.175_0.190" and avg_arm < 0.70:
                 warnings.append(
                     f"Body12 bare-shoulder Ring1 (|X| in [0.175,0.190]) avg UpperArm weight is only {avg_arm:.3f} (< 0.70); "
-                    "bare-shoulder outfits will show armpit gouge/kink (see body12/v3_pro/KNOWN_ISSUES.md)."
+                    "bare-shoulder outfits will show armpit gouge/kink (upgrade to body12/v3_1_pro/ or see body12/v3_pro/KNOWN_ISSUES.md)."
                 )
+
+    # 1b. Body12 v3.1-Pro UpperArm_Bend1/2 VRMC_node_constraint preservation guard
+    bend_joint_indices = [ni for ni in sk0 if "UpperArm_Bend" in nodes[ni].get("name", "")]
+    if bend_joint_indices:
+        missing_bend_constraints = [
+            nodes[ni].get("name", f"node_{ni}")
+            for ni in bend_joint_indices
+            if "rotation" not in nodes[ni].get("extensions", {}).get("VRMC_node_constraint", {}).get("constraint", {})
+        ]
+        if missing_bend_constraints:
+            errors.append(
+                f"Body12 v3.1-Pro UpperArm_Bend nodes missing VRMC_node_constraint rotation: {missing_bend_constraints} "
+                "(do not strip node constraints during VRM merge!)."
+            )
 
     # 2. Garment-vs-Body weight parity & forbidden leg/_end weight checks
     garment_audits = []

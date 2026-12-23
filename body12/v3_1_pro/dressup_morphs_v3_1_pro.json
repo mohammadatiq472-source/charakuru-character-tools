@@ -1,0 +1,676 @@
+{
+  "mesh_name": "Body12_v3_Pro",
+  "neck_rim_vertex_indices": [
+    6925,
+    6926,
+    5487,
+    2726,
+    1286,
+    2729,
+    2728,
+    2727,
+    2608,
+    2421,
+    6807,
+    6924
+  ],
+  "submicron_neck_noise_clamped": 44,
+  "required_dressup_morph_count": 15,
+  "curated_vrm_morph_count": 48,
+  "all_zero_nan": true,
+  "all_dressup_zero_neck_shift": true,
+  "footwear_hip_lift": {
+    "Heels": {
+      "morph_name": "Heels",
+      "min_z_before_lift_m": -0.026759,
+      "hip_lift_offset_m": 0.026759,
+      "hip_lift_offset_mm": 26.76,
+      "hip_lift_offset_mm_1dp": 26.8,
+      "ground_contact_z_after_lift_m": 0.0,
+      "vrm_hips_y_offset_formula": "hips.position.y = rest_hips_y + weight * 0.02676"
+    },
+    "Highheels": {
+      "morph_name": "Highheels",
+      "min_z_before_lift_m": -0.042872,
+      "hip_lift_offset_m": 0.042872,
+      "hip_lift_offset_mm": 42.87,
+      "hip_lift_offset_mm_1dp": 42.9,
+      "ground_contact_z_after_lift_m": 0.0,
+      "vrm_hips_y_offset_formula": "hips.position.y = rest_hips_y + weight * 0.04287"
+    }
+  },
+  "dressup_morphs": {
+    "All_Slim": {
+      "moved_verts": 6776,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 24.17,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -8.161,
+      "dz_max_mm": 10.47
+    },
+    "Chest_Slim": {
+      "moved_verts": 1693,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 12.977,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -8.161,
+      "dz_max_mm": 3.65
+    },
+    "Spine_Slim": {
+      "moved_verts": 378,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 13.383,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -0.669,
+      "dz_max_mm": 1.084
+    },
+    "Hips_Slim": {
+      "moved_verts": 941,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 21.358,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -3.861,
+      "dz_max_mm": 2.68
+    },
+    "UpperArm_Slim": {
+      "moved_verts": 780,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 12.506,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -6.738,
+      "dz_max_mm": 10.47
+    },
+    "LowerArm_Slim": {
+      "moved_verts": 398,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 6.771,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -6.564,
+      "dz_max_mm": 6.386
+    },
+    "UpperLeg_Slim": {
+      "moved_verts": 936,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 22.783,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -0.449,
+      "dz_max_mm": 4.03
+    },
+    "LowerLeg_Slim": {
+      "moved_verts": 592,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 13.92,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -1.362,
+      "dz_max_mm": 0.286
+    },
+    "Heels": {
+      "moved_verts": 2014,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 37.332,
+      "min_z_m": -0.026759,
+      "max_z_m": 1.459,
+      "dz_min_mm": -27.579,
+      "dz_max_mm": 14.92
+    },
+    "Highheels": {
+      "moved_verts": 2066,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 60.613,
+      "min_z_m": -0.042872,
+      "max_z_m": 1.459,
+      "dz_min_mm": -43.832,
+      "dz_max_mm": 21.725
+    },
+    "Breasts_flat": {
+      "moved_verts": 965,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 91.454,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -8.701,
+      "dz_max_mm": 65.399
+    },
+    "Breasts_LLL": {
+      "moved_verts": 1064,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 26.606,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -20.565,
+      "dz_max_mm": 11.397
+    },
+    "Nail_Round_UV1": {
+      "moved_verts": 106,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 1.396,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -0.686,
+      "dz_max_mm": 0.532
+    },
+    "Nail_Square_UV2": {
+      "moved_verts": 94,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 4.14,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -1.541,
+      "dz_max_mm": 0.51
+    },
+    "Nail_LongAlmond_UV3": {
+      "moved_verts": 94,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 15.405,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -3.52,
+      "dz_max_mm": 0.268
+    }
+  },
+  "curated_morphs_summary": {
+    "All_Slim": {
+      "moved_verts": 6776,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 24.17,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -8.161,
+      "dz_max_mm": 10.47
+    },
+    "Shoulder_Slim": {
+      "moved_verts": 416,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 5.092,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -4.207,
+      "dz_max_mm": 1.9
+    },
+    "UpperArm_Slim": {
+      "moved_verts": 780,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 12.506,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -6.738,
+      "dz_max_mm": 10.47
+    },
+    "LowerArm_Slim": {
+      "moved_verts": 398,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 6.771,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -6.564,
+      "dz_max_mm": 6.386
+    },
+    "Neck_Slim": {
+      "moved_verts": 96,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 4.128,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -2.537,
+      "dz_max_mm": 0.694
+    },
+    "Chest_Slim": {
+      "moved_verts": 1693,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 12.977,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -8.161,
+      "dz_max_mm": 3.65
+    },
+    "Spine_Slim": {
+      "moved_verts": 378,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 13.383,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -0.669,
+      "dz_max_mm": 1.084
+    },
+    "Hips_Slim": {
+      "moved_verts": 941,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 21.358,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -3.861,
+      "dz_max_mm": 2.68
+    },
+    "UpperLeg_Slim": {
+      "moved_verts": 936,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 22.783,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -0.449,
+      "dz_max_mm": 4.03
+    },
+    "Knee_Slim": {
+      "moved_verts": 596,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 12.743,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -0.48,
+      "dz_max_mm": 0.221
+    },
+    "LowerLeg_Slim": {
+      "moved_verts": 592,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 13.92,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -1.362,
+      "dz_max_mm": 0.286
+    },
+    "Foot_Slim": {
+      "moved_verts": 576,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 7.571,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -6.119,
+      "dz_max_mm": 0.009
+    },
+    "Toe_Slim": {
+      "moved_verts": 1654,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 13.514,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -2.745,
+      "dz_max_mm": 0.0
+    },
+    "All_M": {
+      "moved_verts": 6334,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 39.47,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -12.112,
+      "dz_max_mm": 12.22
+    },
+    "Neck_M": {
+      "moved_verts": 73,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 1.43,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -0.185,
+      "dz_max_mm": 0.319
+    },
+    "UpperArm_M": {
+      "moved_verts": 764,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 4.746,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -1.508,
+      "dz_max_mm": 4.629
+    },
+    "LowerArm_M": {
+      "moved_verts": 431,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 4.764,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -3.587,
+      "dz_max_mm": 3.34
+    },
+    "Hand_M": {
+      "moved_verts": 2038,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 3.731,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -2.132,
+      "dz_max_mm": 3.342
+    },
+    "Chest_M": {
+      "moved_verts": 1571,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 9.794,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -2.585,
+      "dz_max_mm": 3.573
+    },
+    "Spine_M": {
+      "moved_verts": 389,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 15.324,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -4.462,
+      "dz_max_mm": 4.411
+    },
+    "UpperLeg_M": {
+      "moved_verts": 1088,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 25.079,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -3.38,
+      "dz_max_mm": 3.68
+    },
+    "LowerLeg_M": {
+      "moved_verts": 400,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 8.096,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -0.775,
+      "dz_max_mm": 0.82
+    },
+    "Heels": {
+      "moved_verts": 2014,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 37.332,
+      "min_z_m": -0.026759,
+      "max_z_m": 1.459,
+      "dz_min_mm": -27.579,
+      "dz_max_mm": 14.92
+    },
+    "Highheels": {
+      "moved_verts": 2066,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 60.613,
+      "min_z_m": -0.042872,
+      "max_z_m": 1.459,
+      "dz_min_mm": -43.832,
+      "dz_max_mm": 21.725
+    },
+    "Breasts_flat": {
+      "moved_verts": 965,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 91.454,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -8.701,
+      "dz_max_mm": 65.399
+    },
+    "Breasts_LLL": {
+      "moved_verts": 1064,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 26.606,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -20.565,
+      "dz_max_mm": 11.397
+    },
+    "Nail_Off": {
+      "moved_verts": 94,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 3.111,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -1.123,
+      "dz_max_mm": 1.669
+    },
+    "Nail_Round_UV1": {
+      "moved_verts": 106,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 1.396,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -0.686,
+      "dz_max_mm": 0.532
+    },
+    "Nail_Square_UV2": {
+      "moved_verts": 94,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 4.14,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -1.541,
+      "dz_max_mm": 0.51
+    },
+    "Nail_LongAlmond_UV3": {
+      "moved_verts": 94,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 15.405,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -3.52,
+      "dz_max_mm": 0.268
+    },
+    "Shoulder_OFF": {
+      "moved_verts": 380,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 65.24,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -38.833,
+      "dz_max_mm": 50.659
+    },
+    "UpperArm_OFF": {
+      "moved_verts": 652,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 116.011,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -31.61,
+      "dz_max_mm": 46.26
+    },
+    "Elbow_OFF": {
+      "moved_verts": 558,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 53.915,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -33.774,
+      "dz_max_mm": 39.902
+    },
+    "LowerArm_OFF": {
+      "moved_verts": 490,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 78.118,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -31.482,
+      "dz_max_mm": 39.254
+    },
+    "Wrist_OFF": {
+      "moved_verts": 490,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 30.457,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -15.817,
+      "dz_max_mm": 18.514
+    },
+    "Hand_OFF": {
+      "moved_verts": 2308,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 62.718,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -20.796,
+      "dz_max_mm": 22.287
+    },
+    "Neck_OFF": {
+      "moved_verts": 470,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 30.163898,
+      "max_delta_mm": 47.463,
+      "min_z_m": 0.0,
+      "max_z_m": 1.458377,
+      "dz_min_mm": -31.858,
+      "dz_max_mm": 14.583
+    },
+    "Chest_01_OFF": {
+      "moved_verts": 501,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 131.016,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -60.715,
+      "dz_max_mm": 54.125
+    },
+    "Chest_02_OFF": {
+      "moved_verts": 1440,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 186.278,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -48.304,
+      "dz_max_mm": 93.055
+    },
+    "Spine_OFF": {
+      "moved_verts": 592,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 107.121,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -56.126,
+      "dz_max_mm": 39.876
+    },
+    "Hips_OFF": {
+      "moved_verts": 1023,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 254.698,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -68.693,
+      "dz_max_mm": 181.82
+    },
+    "UpperLeg_01_OFF": {
+      "moved_verts": 720,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 117.459,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -40.45,
+      "dz_max_mm": 24.549
+    },
+    "UpperLeg_02_OFF": {
+      "moved_verts": 722,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 98.047,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -43.443,
+      "dz_max_mm": 46.884
+    },
+    "Knee_OFF": {
+      "moved_verts": 788,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 81.817,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -49.543,
+      "dz_max_mm": 22.839
+    },
+    "LowerLeg_01_OFF": {
+      "moved_verts": 562,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 121.79,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -80.12,
+      "dz_max_mm": 23.356
+    },
+    "LowerLeg_02_OFF": {
+      "moved_verts": 522,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 128.4,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -45.282,
+      "dz_max_mm": 100.165
+    },
+    "Foot_OFF": {
+      "moved_verts": 860,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 79.261,
+      "min_z_m": 0.0,
+      "max_z_m": 1.459,
+      "dz_min_mm": -43.25,
+      "dz_max_mm": 64.312
+    },
+    "Toe_OFF": {
+      "moved_verts": 2066,
+      "nan_verts": 0,
+      "neck_rim_shift_mm": 0.0,
+      "max_delta_mm": 71.72,
+      "min_z_m": 0.00075,
+      "max_z_m": 1.459,
+      "dz_min_mm": -32.915,
+      "dz_max_mm": 4.789
+    }
+  }
+}

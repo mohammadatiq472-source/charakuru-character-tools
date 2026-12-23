@@ -1,0 +1,43 @@
+{
+  "asset": "Body12_v3_1_Pro Rev7.2 (Grand Finale: Soft Arch + Seamless Outer Deltoid + All_M/Slim Parity + Pivot X=0.1288 + 7-Loop Arm Topology + Anime Soft Normals)",
+  "generated_at": "2026-12-23",
+  "overall_status": "PASS (All 5 gates green — promoted to body12/v3_1_pro/)",
+  "baseline_untouched": {
+    "path": "body12/v3_pro/Body12_v3_pro.vrm",
+    "sha256": "e628a4fdcc887708dbe274c95906fa06f29aac99374591379631f67910a606a3",
+    "verified_intact": true
+  },
+  "rev7_2_finale_polish": {
+    "soft_lowered_axilla_arch": "Lowered w_under lift (+5.4mm -> +3.4mm) + enhanced lateral ribcage blend (+3.2mm X) + c_u=0.38 underside chord-pull, softening -62d front arch and closing the -70d natural standing armpit crease cleanly",
+    "seamless_outer_deltoid": "Extended w_delt outward into upper bicep (center X=0.172, sigma=0.040, 80 verts) + top-outer Z relaxation across X=[0.072, 0.218] to remove the outer-bicep wave step",
+    "all_m_and_slim_parity": "Extended 5-pass shoulder/axilla morph-delta Laplacian smoothing to All_M/UpperArm_M/Chest_M (All_M T-pose max dihedral 65.83deg -> 60.59deg) + softened All_Slim armpit ceiling",
+    "pivot_x_0_1288_balance": "Calibrated UpperArm pivot to X=0.1288m (synced Breast SpringBone capsule offset ±0.0437m), cutting -75d extreme-clamp max_pen_mm 4.43mm -> 3.95mm and lifting min_clearance 0.47mm -> 0.77mm while keeping Basis -62d gap at 5.0mm",
+    "lod_uv_hygiene": "0 neg_uv_faces, 0 non-manifold, 0 N-gons, 0.0000mm bilateral symmetry across LOD0 (17,076), LOD1 (8,876), and LOD2 (3,500)"
+  },
+  "quantitative_summary": {
+    "vrm_size_mb": 4.556,
+    "vram_mb": 13.333,
+    "bones": "66 (51 humanoid, 6 twist roll + 4 shoulder bend rotation constraints, 2 breast springBone chains, 0 custom JS)",
+    "tris_lod0_lod1_lod2": "17076 / 8876 / 3500",
+    "upper_arm_90_twist_mean_worst_pct": "1.10 / 2.77 (vs v3-Pro 5.47 / 11.43)",
+    "arm_down_75_max_pen_mm": 3.95,
+    "arm_down_75_min_clearance_mm": 0.77,
+    "arm_down_75_armpit_min_edge_ratio": 0.3854,
+    "breast_arm_bleed": 0.0,
+    "basis_gap_minus62_mm": 5.0,
+    "all_m_gap_minus62_mm": 9.66,
+    "all_slim_gap_minus62_mm": 20.49,
+    "wave75_outer_underside_overshoot_mm": 3.05,
+    "wave75_inner_indent_mm": 7.5,
+    "verify_v3_1_pro_mjs": "PASS",
+    "verify_garment_rig_qa_strict": "PASS (0 errors, 0 warnings)",
+    "capture_action_stress_cjs": "PASS (0 pageErrors, 0 writes)",
+    "vrma_20_clips": "20/20 PASS (0 NaN, 0 consoleErrors, 0 pageErrors)"
+  },
+  "deliverables_sha256": {
+    "Body12_v3_1_pro.vrm": "dd1b478c44debe9e5d3e5fe34336c90548d47569eecd21e7ca883266a9707f94",
+    "Body12_v3_1_pro.glb": "78a8da400abc81881cfdc164e92f949e333778659774f2ed2bd5c8d5eb8961cd",
+    "Body12_v3_1_pro_LOD1.glb": "05ac1522b0303d11ca4f41227b1bd4215426d9e074b9856560fb608e32f6da0e",
+    "Body12_v3_1_pro_LOD2.glb": "7204a6738f8235fdeb9ab44669492c441826f6cc86b0127f5d058dda7eac67dc"
+  }
+}

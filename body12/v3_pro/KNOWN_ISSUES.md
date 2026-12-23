@@ -1,6 +1,7 @@
-# Body12 v3-Pro · Known Geometry & Skinning Issues (Target: `v3.1-Pro` Chassis Upgrade)
+# Body12 v3-Pro · Known Geometry & Skinning Issues (Resolved in [`v3.1-Pro`](../v3_1_pro/README.md))
 
-> **Purpose**: Record verified upstream mesh/rig defects discovered during bare-shoulder, high-mobility action character builds on [`Body12_v3_pro.vrm`](./Body12_v3_pro.vrm) so downstream character builders do not hit the same trap, and so the next dedicated chassis maintenance window can fix them cleanly at the source without breaking downstream baselines.
+> **Status (2026-12-23)**: **Issue #1 below is now fully resolved upstream in [`body12/v3_1_pro/Body12_v3_1_pro.vrm`](../v3_1_pro/README.md)** (7 symmetric Hermite shoulder-to-bicep loops, calibrated `|X|=0.1288 m` pivot, 4 native VRM 1.0 `UpperArm_Bend1/2` rotation constraints, `0.0000` breast bleed, `All_M`/`All_Slim` parity).  
+> **New character builds should start directly from `Body12_v3_1_pro.vrm` and MUST NOT apply the legacy `v3_pro` bare-shoulder weight re-calibration hack below** (applying it on `v3.1-Pro` would overwrite the 4-bone $C^1$ B-Spline `UpperArm_Bend1/2` weights). Keep the workaround below strictly for legacy `Body12_v3_pro.vrm` builds.
 
 ---
 

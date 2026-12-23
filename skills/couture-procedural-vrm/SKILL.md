@@ -5,7 +5,7 @@ description: Build production-grade anime couture VRM 1.0 characters on Body12 v
 
 # Couture Procedural VRM Swarm Pipeline
 
-Use this skill when building or upgrading an anime 3D character outfit into an editable `.blend` + native self-contained `.vrm` (VRM 1.0 + MToon 1.0) on top of [`Body12_v3_pro.vrm`](../../body12/v3_pro/README.md). Read [the full technical playbook](../../couture-pipeline/PIPELINE.md) and [the module overview](../../couture-pipeline/README.md) before starting.
+Use this skill when building or upgrading an anime 3D character outfit into an editable `.blend` + native self-contained `.vrm` (VRM 1.0 + MToon 1.0) on top of [`Body12_v3_1_pro.vrm`](../../body12/v3_1_pro/README.md) (recommended default; legacy [`Body12_v3_pro.vrm`](../../body12/v3_pro/README.md) also supported). Read [the full technical playbook](../../couture-pipeline/PIPELINE.md) and [the module overview](../../couture-pipeline/README.md) before starting.
 
 Keep all character-specific outputs in an isolated workspace (`COUTURE_WS`). Never overwrite an approved production VRM in place; promote only after every visual and numeric gate passes.
 
@@ -17,8 +17,8 @@ Do **not** ask a single image-to-3D pass or a single monolithic script to solve 
 
 ### Stage 1 — Lock the Nude + Head Base Master
 
-1. Start from [`Body12_v3_pro.vrm`](../../body12/v3_pro/Body12_v3_pro.vrm) (62 identity bones, 6 Twist `VRMC_node_constraint`, `Breast_L/R` SpringBone, 48 normal-preserving morphs).
-2. Merge your character head onto the body chassis, keeping all 62 bones and facial expressions intact.
+1. Start from [`Body12_v3_1_pro.vrm`](../../body12/v3_1_pro/Body12_v3_1_pro.vrm) (`66` identity bones = `51` humanoid + `6` Twist `roll` + `4` `UpperArm_Bend1/2` `rotation` `VRMC_node_constraint`, `Breast_L/R` SpringBone, `48` normal-preserving morphs, 7-loop bare-shoulder/axilla topology). *(Legacy builds on `Body12_v3_pro.vrm` have `62` bones.)*
+2. Merge your character head onto the body chassis, keeping all `66` bones, all `10` `VRMC_node_constraint` entries (`6` roll + `4` rotation), and facial expressions intact.
 3. Verify proportions on a 90° side profile before building garments:
    - Tuck the neck smoothly into the head base if needed (example reference: `-17 mm` forward, `-8 mm` down, `-4%` radial taper) so there is no forward-jutting step.
    - If the head-to-body ratio looks slightly small after adding high heels and flared couture skirts, scale `Head`, `Hair`, all head morph target deltas, head child bones, and head/hair SpringBone colliders uniformly around the neck pivot (e.g. `1.035x`). Re-verify expressions (`maxLinearError = 0`).
@@ -47,7 +47,7 @@ Split garments into three mechanical tiers:
   - **Hard skinning & physics rule:** **ZERO `UpperLeg_L/R` or `LowerLeg_L/R` weights** on any flared skirt, petticoat, or apron below the waistband. Bind exclusively to `Hips` + dedicated `cel_skirt_*` SpringBone chains that **MUST terminate in a virtual `_end` / `_tip` tail bone** (e.g., `8 chains × 5 joints = _01.._04 + _04_end`, zero mesh vertex weights on `_end`!) so the hem rotates freely instead of locking into a stiff paddle. Assert rest-pose clearance `dist - col_r - hitRadius >= +8 mm` across pelvis, front/rear `UpperLeg`, and `LowerLeg` capsules.
 - **Tier C — Rigid Hardware, Belts & Dedicated Hero Accessories (e.g., double belts, back armor crests, clasps, sculpted tail):**
   - **Waist belts & back crests (`Y ∈ [0.98, 1.10]`)**: inherit `Body12`'s exact torso **`Hips / Spine / Chest`** weight blend (still `0` leg weight!) instead of hardcoding `100% Hips`, because `Body12` is `50–82% Spine` above `Y = 1.00 m`; hardcoding `100% Hips` detaches belts/crests during crouch/lean/twist!
-  - **Sleeveless / bare-shoulder outfits on `Body12_v3_pro.vrm`**: apply the bare-shoulder weight re-calibration documented in [`body12/v3_pro/KNOWN_ISSUES.md`](../../body12/v3_pro/KNOWN_ISSUES.md) and sync upper-arm bands/shields (`|X| ∈ [0.20, 0.34]`) to the same curve.
+  - **Sleeveless / bare-shoulder outfits**: on **`Body12_v3_1_pro.vrm`**, preserve the native `UpperArm_Bend1/2_L/R` weights & `VRMC_node_constraint` rotation constraints verbatim (do **not** apply the legacy `v3_pro` shoulder weight patch!). Only legacy **`Body12_v3_pro.vrm`** builds should apply the bare-shoulder weight re-calibration in [`body12/v3_pro/KNOWN_ISSUES.md`](../../body12/v3_pro/KNOWN_ISSUES.md) and sync upper-arm bands/shields (`|X| ∈ [0.20, 0.34]`) to the same curve.
   - Sculpt hero organic accessories (such as a cetacean tail or wings) as a single continuous watertight manifold (e.g., Catmull-Rom stalk + Coons-patch seamless fluke) with its own SpringBone chain (`cel_whale_tail_01..tip`) and >= `25 mm` rest clearance below the lowest petticoat hem.
 
 ### Stage 4 — 8K -> 2K Supersampled Textures & 8K Banded UV Skin Bake

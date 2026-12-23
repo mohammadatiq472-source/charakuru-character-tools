@@ -1,0 +1,53 @@
+{
+  "asset_name": "Body12_v3_1_Pro",
+  "codename": "Charakuru Body12 v3.1-Pro Rev7.2 (Grand Finale: Soft Arch + Seamless Outer Deltoid + All_M/Slim Parity + Pivot X=0.1288 + 7-Loop Arm Topology + Anime Soft Normals)",
+  "updated_at": "2026-12-23",
+  "copyright_attestation": "100% handcrafted CC0-1.0 base mesh (SiroinoSotai v1.0) upgraded with 7 symmetric Hermite shoulder-to-bicep loops (11 rings, 10-14mm spacing), verified anatomical rest sculpt, X=0.1288 pivot, 4-bone clamped C1 B-Spline native VRM 1.0 constraints, anime softened shoulder normals, and All_M/Slim axilla parity.",
+  "source": {
+    "name": "SiroinoSotai v1.0 (しろいの素体)",
+    "author": "Siroino Works",
+    "url": "https://booth.pm/ja/items/8268676",
+    "license": "CC0-1.0 Universal",
+    "zip_sha256": "c4ec2093659a75ca0c69ff18bed15ccd5f9d1a87136eded2d6c47bed63321c0a",
+    "blend_sha256": "d5bc3c6031d0f095c6ae509b19a71c3e2b33f3f9f1f43fbc4dc5b1132d7dd677"
+  },
+  "deliverables_sha256": {
+    "Body12_v3_1_pro.vrm": "dd1b478c44debe9e5d3e5fe34336c90548d47569eecd21e7ca883266a9707f94",
+    "Body12_v3_1_pro.glb": "78a8da400abc81881cfdc164e92f949e333778659774f2ed2bd5c8d5eb8961cd",
+    "Body12_v3_1_pro_LOD1.glb": "05ac1522b0303d11ca4f41227b1bd4215426d9e074b9856560fb608e32f6da0e",
+    "Body12_v3_1_pro_LOD2.glb": "7204a6738f8235fdeb9ab44669492c441826f6cc86b0127f5d058dda7eac67dc"
+  },
+  "rig_upgrade": {
+    "bones_total": 66,
+    "upper_arm_pivot_bl_m": [
+      0.1288,
+      0.006,
+      1.302
+    ],
+    "constraints_total": 10,
+    "roll_constraints": 6,
+    "rotation_constraints": 4
+  },
+  "topology_upgrade": {
+    "orig_verts": 8421,
+    "new_verts": 8607,
+    "added_verts": 186,
+    "new_tris": 17076,
+    "loopA_verts_total": 68,
+    "loopA_abs_x_range_m": [
+      0.1534,
+      0.1748
+    ],
+    "loopB_verts_total": 52,
+    "loopB_abs_x_range_m": [
+      0.1924,
+      0.2088
+    ],
+    "max_edge_dx_in_shoulder_zone_mm": 20.25,
+    "sculpted_verts": 520
+  },
+  "toolchain": {
+    "blender": "Blender 5.2.4 LTS",
+    "runtime": "Three.js 0.170-0.180 + @pixiv/three-vrm 3.5.5 + @pixiv/three-vrm-materials-mtoon 3.5.5"
+  }
+}

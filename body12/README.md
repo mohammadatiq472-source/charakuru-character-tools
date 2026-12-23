@@ -1,7 +1,8 @@
 # Body12 · 无头共享素体
 
-> **★ 当前默认主推版本：[`body12/v3_pro/`（Body12 v3-Pro · 2026-12-22）](./v3_pro/README.md)**  
-> 新项目与角色换装默认请直接使用 **[`Body12_v3_pro.vrm`](./v3_pro/Body12_v3_pro.vrm)**（`5.29 MB` 原生自包含 **VRM 1.0 + MToon 1.0**，100% 手工四边 **CC0-1.0** 底盘，零私有 JS 驱动，62 骨 `0°` 标准静止姿态 + 6 Twist 骨 + 双胸 SpringBone + 48 形态键含法线增量 + 17 解剖遮罩 + LOD0/1/2，GPU 显存 `13.33 MB`）。验证命令：`node body12/v3_pro/verify_v3_pro.mjs`。
+> **★ 当前默认主推版本：[`body12/v3_1_pro/`（Body12 v3.1-Pro · 2026-12-23）](./v3_1_pro/README.md)**  
+> 新项目与角色换装默认请直接使用 **[`Body12_v3_1_pro.vrm`](./v3_1_pro/Body12_v3_1_pro.vrm)**（`4.56 MB` 原生自包含 **VRM 1.0 + MToon 1.0**，100% 手工四边 **CC0-1.0** 底盘，零私有 JS 驱动，完成裸肩/腋下 7 圈加密 + 66 骨 `0°` 静止姿态 + 6 Twist & 4 原生肩弯约束 + 双胸 SpringBone + 三体型校准 + 48 形态键含法线增量 + 17 解剖遮罩 + 0 负 UV LOD0/1/2，GPU 显存 `13.33 MB`）。验证命令：`node body12/v3_1_pro/verify_v3_1_pro.mjs`。  
+> 历史基线 [`body12/v3_pro/`（Body12 v3-Pro · 2026-12-22）](./v3_pro/README.md) 原封不动保留以兼容既有接入。
 
 ---
 
@@ -9,7 +10,7 @@
 
 [下载 Body12.glb (v2.1)](./Body12.glb) · [接入提示词](./INTEGRATION.md) · [颈口数据 (v2.1)](./neck.json) · [Three.js 驱动 (v2.1)](./driver.mjs) · [验证 (v2.1)](./verify.mjs)
 
-Body12 v2.1 is kept here for backward compatibility with existing avatars. For all new work, use **[Body12 v3-Pro (`body12/v3_pro/Body12_v3_pro.vrm`)](./v3_pro/README.md)**. Use metres, Y up, +Z forward. Attach your own head at the neck ring. Run `npm ci --ignore-scripts` and `node body12/v3_pro/verify_v3_pro.mjs` (or `node body12/verify.mjs` for legacy v2.1) from the repository root. See [the integration brief](./INTEGRATION.md) for the handoff contract.
+Body12 v2.1 is kept here for backward compatibility with existing avatars. For all new work, use **[Body12 v3.1-Pro (`body12/v3_1_pro/Body12_v3_1_pro.vrm`)](./v3_1_pro/README.md)** (legacy [v3-Pro](./v3_pro/README.md) is preserved untouched). Use metres, Y up, +Z forward. Attach your own head at the neck ring. Run `npm ci --ignore-scripts` and `node body12/v3_1_pro/verify_v3_1_pro.mjs` (or `node body12/v3_pro/verify_v3_pro.mjs` / `node body12/verify.mjs` for legacy builds) from the repository root. See [the integration brief](./INTEGRATION.md) for the handoff contract.
 
 > **历史平行归档（`body12/v2_2/`）**：F02 v2.2 皮肤贴图/UV 归档版见 [v2_2/README_SKIN_PACK.md](./v2_2/README_SKIN_PACK.md)（与 v2.1 一并保留以兼容既有接入）。
 
